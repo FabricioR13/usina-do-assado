@@ -578,3 +578,6 @@ main { padding: 1.5rem clamp(1rem, 4vw, 3rem) 1rem; max-width: 1280px; margin: 0
 .etapas li:not(:last-child)::after { content: ""; position: absolute; top: 13px; left: calc(50% + 17px); right: calc(-50% + 17px); height: 2px; background: var(--linha); }
 .etapas li.feita:not(:last-child)::after { background: var(--ouro); }
 .etapas li.ativa span { color: #fff; }
+/* Teste: letras brancas em tudo que tem fundo vermelho */
+.btn-ouro, .card-botao, .botao-carrinho-icone, .etapas li.ativa span, .aviso-fechar { color: #fff !important; }
+.btn-ouro i, .card-botao i, .botao-carrinho-icone i { color: #fff !important; }
