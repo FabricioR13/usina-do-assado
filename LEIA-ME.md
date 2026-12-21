@@ -14,12 +14,13 @@ em Ajustes › "Voltar aos dados de demonstração" tudo volta ao original.
 No topo do painel tem a barra **🥈 Prata · 🥇 Ouro · 💎 Diamante** e o botão **Comparar planos**.
 Ao trocar o plano, o que não faz parte dele fica com cadeado, mostrando o plano que libera e o valor:
 
-| Plano | Mensalidade | No painel |
+| Plano | A partir de | Liberado no painel da demo |
 |---|---|---|
-| Prata (catálogo e pedidos no WhatsApp) | R$ 97/mês | Produtos, preços, fotos, categorias, informações e textos do site |
-| Ouro (mais escolhido: avisos, impressora e post do dia) | R$ 147/mês | + Pedidos do site, Post do dia, tamanhos/adicionais, frete por bairro, horário, pausar pedidos, cupons |
+| Prata (catálogo e pedidos no WhatsApp) | R$ 97/mês | Produtos, preços, fotos, categorias, pedidos do site (mudar etapa), horário, pausa, frete por bairro, textos |
+| Ouro (mais escolhido: avisos, impressora e post do dia) | R$ 147/mês | + aviso ao cliente no WhatsApp a cada etapa, imprimir pedido, tamanhos/adicionais, alta demanda, Post do dia, cupons, encomendas |
 | Diamante (balcão, estoque e relatórios) | R$ 247/mês | + PDV (Vender), Caixa, Relatório, controle de estoque |
 
+Recursos e textos iguais aos do site tfsolutions.com.br (seção Planos, dez/2026).
 Valores cheios da tabela da TF (sem o desconto do bairro). A implantação é combinada na proposta.
 Para mudar, edite a lista `PLANOS` no começo de `planos.js`.
 

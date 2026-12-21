@@ -889,10 +889,16 @@ body.cmp-aberto { overflow: hidden; }
 .aviso-plano { position: fixed; left: 50%; bottom: 100px; transform: translate(-50%, 14px); z-index: 160; width: max-content; padding: .8rem 1.3rem; border-radius: 16px; background: var(--cacau); color: var(--creme); border: 2px solid var(--ouro); font-weight: 800; opacity: 0; pointer-events: none; transition: .25s; max-width: 92vw; text-align: center; }
 .aviso-plano.visivel { opacity: 1; transform: translate(-50%, 0); }
 
-body.pl-prata #btn-alerta { display: none; }
 .cmp-atual { display: none; align-self: flex-start; padding: .15rem .6rem; border-radius: 999px; background: var(--cacau); color: var(--ouro-claro); font-size: .75rem; font-weight: 800; }
 .cmp-plano.atual { outline: 3px solid var(--cacau); outline-offset: 2px; }
 .cmp-plano.atual .cmp-atual { display: inline-flex; gap: .3rem; align-items: center; }
 #jn-produto .trava-bloco > .trava-capa .trava-cartao { position: static; }
 #jn-produto .linha-estoque.trava { min-height: 200px; margin-bottom: .6rem; }
 #jn-produto details.mais-opcoes.trava { min-height: 220px; }
+.cmp-etiqueta { font-size: .8rem; font-weight: 800; color: var(--ouro-escuro); text-transform: uppercase; letter-spacing: .02em; }
+.cmp-apartir { display: block; font-size: .75rem !important; font-weight: 600; color: var(--suave); }
+.cmp-bonus-titulo { font-weight: 800; color: var(--ouro-escuro); margin-top: .2rem; }
+.cmp-plano ul.cmp-bonus { flex: 0; margin-top: 0; }
+.cmp-plano ul.cmp-bonus li i { color: var(--ouro); }
+.btn-imprimir-demo { margin-top: .5rem; }
+.trava-mini > .trava-capa .trava-selo { transform: translate(6px, -13px); }
