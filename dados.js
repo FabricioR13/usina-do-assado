@@ -24,196 +24,9 @@ const SENHA_DEMO = "1234";
 const TF_SOLUTIONS_WHATSAPP = "5551982165186";
 
 // ─── DADOS INICIAIS DA DEMONSTRAÇÃO ──────────────────────────────────────────
-// Cardápio real da Usina dos Assados (artes do WhatsApp Business, dez/2026).
-// Fotos: as do Instagram da Usina; os itens sem foto própria usam a arte "Foto em breve".
-const IMG = "assets/produtos/";
+// Ficam em seed-usina.js (o mesmo arquivo alimenta a loja e o painel).
+const { IMG, SEED_CATEGORIAS, SEED_PRODUTOS, SEED_FRETE, SEED_CONFIG, SEED_CUPONS } = window.UsinaSeed;
 
-const SEED_CATEGORIAS = [
-    { id: "frango", nome: "Frango", icone: "fa-drumstick-bite", ordem: 1 },
-    { id: "gado", nome: "Gado", icone: "fa-cow", ordem: 2 },
-    { id: "suino", nome: "Suíno", icone: "fa-bacon", ordem: 3 },
-    { id: "acompanhamentos", nome: "Acompanhamentos", icone: "fa-bowl-rice", ordem: 4 },
-    { id: "bebidas", nome: "Bebidas", icone: "fa-bottle-water", ordem: 5 },
-];
-
-const p = (id, categoria, nome, descricao, imagem, preco, estoque, extra = {}) => ({
-    id, categoria, nome, descricao, imagem: IMG + imagem, preco,
-    estoque, estoqueMinimo: 3, ativo: true, destaque: false, ...extra,
-});
-
-const SEED_PRODUTOS = [
-    // Frango
-    p(1, "frango", "Frango de máquina com polenta", "Frango inteiro assado na máquina, douradinho e suculento. Acompanha porção de polenta frita.", "frango-maquina.jpg", 55, 12, { destaque: true }),
-    p(2, "frango", "Meio galeto", "Meio galeto assado na brasa, temperado na casa.", "frango-maquina.jpg", 27, 10),
-    p(3, "frango", "Sobrecoxa (unidade)", "Sobrecoxa assada na brasa.", "frango-maquina.jpg", 7, 30),
-    p(4, "frango", "Coxa e sobrecoxa (unidade)", "Coxa com sobrecoxa assada na brasa.", "frango-maquina.jpg", 9, 30),
-    p(5, "frango", "Filé com bacon medalhão (unidade)", "Medalhão de filé de frango enrolado no bacon.", "foto-em-breve.jpg", 6, 30),
-    p(6, "frango", "Espeto de coração", "Espeto de coraçãozinho de frango bem temperado.", "espeto-misto.jpg", 22, 10),
-    // Gado
-    p(10, "gado", "Vazio", "Vazio assado no espeto, macio e cheio de sabor. Sabor e qualidade.", "vazio.jpg", 70, 8, { destaque: true }),
-    p(11, "gado", "Costela", "Costela gaúcha assada lentamente no fogo de chão.", "carne-brasa.jpg", 57, 8, { destaque: true }),
-    p(12, "gado", "Costela desossada", "Costela sem osso, assada devagar e desmanchando.", "carne-brasa.jpg", 60, 8),
-    p(13, "gado", "Ripa da chuleta", "Ripa da chuleta assada na brasa.", "carne-brasa.jpg", 65, 6),
-    p(14, "gado", "Alcatra", "Alcatra assada no espeto, no ponto que você gosta.", "carne-brasa.jpg", 75, 6),
-    p(15, "gado", "Maminha", "Maminha assada no espeto, macia e suculenta.", "carne-brasa.jpg", 80, 6),
-    p(16, "gado", "1/2 espeto de costela", "Meio espeto de costela gaúcha.", "carne-brasa.jpg", 30, 10),
-    p(17, "gado", "1/2 espeto de vazio", "Meio espeto de vazio.", "vazio.jpg", 35, 10),
-    p(18, "gado", "Alcatra (medalhão 500g)", "Medalhões de alcatra, 500g.", "carne-brasa.jpg", 38, 10, { peso: 500, pesoUnidade: "g" }),
-    p(19, "gado", "Maminha (medalhão 500g)", "Medalhões de maminha, 500g.", "carne-brasa.jpg", 40, 10, { peso: 500, pesoUnidade: "g" }),
-    // Suíno
-    p(20, "suino", "Costelinha", "Costelinha de porco assada, crocante por fora e macia por dentro.", "foto-em-breve.jpg", 50, 8),
-    p(21, "suino", "Lombacon medalhão (unidade)", "Medalhão de lombo enrolado no bacon.", "foto-em-breve.jpg", 7, 30),
-    p(22, "suino", "Salsichão Borrússia (unidade)", "Salsichão Borrússia assado na brasa.", "espeto-misto.jpg", 4, 40),
-    p(23, "suino", "Linguiça Jiboia 500g", "Linguiça Jiboia, 500g.", "espeto-misto.jpg", 25, 10, { peso: 500, pesoUnidade: "g" }),
-    p(24, "suino", "Espeto misto Xicho", "Espeto misto com carne, frango, linguiça e salsichão. Para agradar a todos no almoço do final de semana.", "espeto-misto.jpg", 55, 10, { destaque: true }),
-    // Acompanhamentos
-    p(30, "acompanhamentos", "Porção de arroz", "Arroz soltinho, feito na hora.", "arroz.jpg", 5, 30, { tamanhos: [{ nome: "Pequena", preco: 5 }, { nome: "Grande", preco: 8 }] }),
-    p(31, "acompanhamentos", "Porção de aipim", "Aipim cozido e macio.", "foto-em-breve.jpg", 7, 20, { tamanhos: [{ nome: "Pequena", preco: 7 }, { nome: "Grande", preco: 12 }] }),
-    p(32, "acompanhamentos", "Porção de polenta", "Polenta frita sequinha.", "foto-em-breve.jpg", 7, 20),
-    p(33, "acompanhamentos", "Pão de alho", "Pão de alho assado na brasa.", "foto-em-breve.jpg", 5, 30),
-    p(34, "acompanhamentos", "Maionese", "Salada de maionese caseira. Sabor e qualidade.", "maionese.jpg", 10, 20, { tamanhos: [{ nome: "Pequena", preco: 10 }, { nome: "Grande", preco: 15 }] }),
-    p(35, "acompanhamentos", "Salada mista", "Salada verde sempre fresquinha: alface, rúcula, beterraba e tomate.", "salada-verde.jpg", 14, 15),
-    p(36, "acompanhamentos", "Queijo coalho", "Espetinho de queijo coalho assado.", "foto-em-breve.jpg", 6, 20),
-    p(37, "acompanhamentos", "Salpicão", "Salpicão de frango cremoso.", "maionese.jpg", 14, 15),
-    // Bebidas
-    p(40, "bebidas", "Coca-Cola 2L", "", "bebida.jpg", 15, 24),
-    p(41, "bebidas", "Coca-Cola Zero 2L", "", "bebida.jpg", 15, 12),
-    p(42, "bebidas", "Fanta Laranja 2L", "", "bebida.jpg", 13, 12),
-    p(43, "bebidas", "Sprite 2L", "", "bebida.jpg", 13, 12),
-    p(44, "bebidas", "Fruki Guaraná 2L", "", "bebida.jpg", 13, 12),
-    p(45, "bebidas", "Refrigerante lata", "", "bebida.jpg", 6, 36, { opcaoInclusa: { label: "Escolha o sabor", opcoes: ["Coca-Cola", "Coca-Cola Zero", "Guaraná", "Fanta Laranja"] } }),
-    p(46, "bebidas", "Água sem gás 500ml", "", "bebida.jpg", 3, 24),
-    p(47, "bebidas", "Água com gás 500ml", "", "bebida.jpg", 3, 24),
-    p(48, "bebidas", "Cerveja latão", "", "bebida.jpg", 6, 36),
-];
-
-// Tele-entrega em Cachoeirinha (valores de exemplo — editáveis no painel)
-const SEED_FRETE = [
-    { bairro: "Vila Imbuí", valor: 5 },
-    { bairro: "Centro (Cachoeirinha)", valor: 6 },
-    { bairro: "Parque da Matriz", valor: 6 },
-    { bairro: "Granja Esperança", valor: 7 },
-    { bairro: "Vista Alegre", valor: 7 },
-    { bairro: "Jardim Betânia", valor: 8 },
-    { bairro: "Campo Belo", valor: 8 },
-    { bairro: "Girassóis", valor: 8 },
-    { bairro: "Parque Marechal Rondon", valor: 9 },
-    { bairro: "Gravataí (próximo à divisa)", valor: 12 },
-];
-
-const SEED_CONFIG = {
-    periodoSoRetirada: { ativo: false, inicio: "", fim: "", motivo: "", avisarAntes: 3, retiradaInicio: "", retiradaFim: "", aviso: "" },
-    nomeLoja: "Usina dos Assados",
-    nomeDona: "",
-    whatsapp: "5551995003885",
-    heroTag: "Churrasco • À la minuta • Petiscos",
-    heroTitulo: "Churrasco pronto para você levar",
-    heroSubtitulo: "Muito sabor e qualidade. Sábados e domingos, das 9h30 às 14h30, com tele-entrega em Cachoeirinha.",
-    ifood: "",
-    aviso: "🔥 Demonstração: pedidos liberados a qualquer hora • Na Usina: sábado e domingo, das 9h30 às 14h30",
-    vitrineNatal: false,
-    natalTitulo: "",
-    natalAviso: "",
-    lojaAberta: true,
-    entregaDisponivel: true,
-    retiradaDisponivel: true,
-    endereco: "Cachoeirinha/RS",
-    // Demonstração: aberto todos os dias para o cliente testar o pedido a qualquer hora.
-    // Na loja de verdade: retiradaDias [0, 6] (sáb. e dom.), das 09:30 às 14:30.
-    retiradaDias: [0, 1, 2, 3, 4, 5, 6],
-    retiradaHoraInicio: "00:00",
-    retiradaHoraFim: "23:59",
-    retiradaIntervalo: 30,
-    teleJanelas: [{ inicio: "00:00", fim: "23:59" }],
-    teleDias: [0, 1, 2, 3, 4, 5, 6],
-    teleSegundaTaxa: 0,
-    pedidoMinimo: 20,
-    freteGratisAcima: 150,
-    fretes: SEED_FRETE,
-    instagram: "usina_dos_assados",
-    telefoneFixo: "(51) 3041-3823",
-    sobreTexto: "Na Usina dos Assados o churrasco é feito do jeito gaúcho: carne escolhida, fogo no ponto e tempero da casa. Frango de máquina, costela, vazio, espetos e acompanhamentos fresquinhos, prontos para você levar ou receber em casa no final de semana.",
-};
-
-const SEED_CUPONS = [
-    { id: "USINA10", codigo: "USINA10", tipo: "percentual", valor: 10, valorMinimo: 80, ativo: true },
-];
-
-// Gera um histórico de vendas e gastos dos últimos 45 dias (só na demonstração),
-// para o painel já abrir com relatórios preenchidos. A Usina abre sábado e domingo.
-function gerarHistoricoDemo() {
-    let semente = 42;
-    const rnd = () => { semente = (semente * 9301 + 49297) % 233280; return semente / 233280; };
-    const movs = [];
-    const hoje = new Date();
-    const pagamentos = ["Pix", "Pix", "Dinheiro", "Cartão"];
-    const vendaveis = SEED_PRODUTOS.filter((x) => x.categoria !== "bebidas" || rnd() > 0.5);
-    for (let d = 44; d >= 0; d--) {
-        const dia = new Date(hoje); dia.setDate(hoje.getDate() - d);
-        const fds = dia.getDay() === 0 || dia.getDay() === 6;
-        const dataGasto = new Date(dia); dataGasto.setHours(8, 0, 0, 0);
-        if (fds) {
-            const qtdVendas = d === 0 ? 8 : 26 + Math.floor(rnd() * 20);
-            for (let v = 0; v < qtdVendas; v++) {
-                const itens = [];
-                const nItens = 1 + Math.floor(rnd() * 3);
-                for (let i = 0; i < nItens; i++) {
-                    const prod = vendaveis[Math.floor(rnd() * vendaveis.length)];
-                    const qtd = rnd() > 0.7 ? 2 : 1;
-                    itens.push({ id: prod.id, nome: prod.nome, quantidade: qtd, preco: prod.preco });
-                }
-                const valor = itens.reduce((a, i) => a + i.preco * i.quantidade, 0);
-                const hora = new Date(dia); hora.setHours(9 + Math.floor(rnd() * 5), 30 + Math.floor(rnd() * 29), 0, 0);
-                if (d === 0 && hora > hoje) hora.setTime(hoje.getTime() - (v + 1) * 25 * 60000);
-                movs.push({
-                    tipo: "entrada", categoria: rnd() > 0.5 ? "Venda no balcão" : "Pedido do site",
-                    descricao: itens.map((i) => `${i.quantidade}x ${i.nome}`).join(", "),
-                    valor: Math.round(valor * 100) / 100, pagamento: pagamentos[Math.floor(rnd() * pagamentos.length)],
-                    itens, data: hora.toISOString(),
-                });
-            }
-            movs.push({ tipo: "saida", categoria: "Entregador", descricao: "Tele do dia", valor: 45 + Math.round(rnd() * 20), data: dataGasto.toISOString() });
-        }
-        if (dia.getDay() === 5) movs.push({ tipo: "saida", categoria: "Carnes", descricao: "Compra no frigorífico (costela, vazio, alcatra, maminha)", valor: 950 + Math.round(rnd() * 300), data: dataGasto.toISOString() });
-        if (dia.getDay() === 5) movs.push({ tipo: "saida", categoria: "Frango", descricao: "Frangos e galetos", valor: 360 + Math.round(rnd() * 100), data: dataGasto.toISOString() });
-        if (dia.getDay() === 5 && rnd() > 0.3) movs.push({ tipo: "saida", categoria: "Carvão e lenha", descricao: "Carvão e lenha para o fim de semana", valor: 120 + Math.round(rnd() * 40), data: dataGasto.toISOString() });
-        if (dia.getDay() === 4) movs.push({ tipo: "saida", categoria: "Bebidas", descricao: "Reposição de refrigerantes e cervejas", valor: 190 + Math.round(rnd() * 70), data: dataGasto.toISOString() });
-        if (dia.getDay() === 4 && rnd() > 0.4) movs.push({ tipo: "saida", categoria: "Embalagens", descricao: "Marmitas, potes e sacolas", valor: 60 + Math.round(rnd() * 30), data: dataGasto.toISOString() });
-        if (dia.getDate() === 10) movs.push({ tipo: "saida", categoria: "Gás", descricao: "Botijão de gás", valor: 125, data: dataGasto.toISOString() });
-        if (dia.getDate() === 15) movs.push({ tipo: "saida", categoria: "Luz e água", descricao: "Conta de luz", valor: 280, data: dataGasto.toISOString() });
-    }
-    return movs;
-}
-
-function gerarPedidosDemo() {
-    const agora = Date.now();
-    return [
-        {
-            codigo: "US7K2M", status: "novo", criadoEm: new Date(agora - 8 * 60000).toISOString(),
-            cliente: "Maria Aparecida Souza", telefone: "(51) 99876-5432",
-            tipoEntrega: "Entrega", bairro: "Vila Imbuí", endereco: "Rua das Flores, 120 — casa dos fundos",
-            pagamento: "Pix", frete: 5, desconto: 0,
-            itens: [
-                { id: 1, nome: "Frango de máquina com polenta", quantidade: 1, preco: 55 },
-                { id: 34, nome: "Maionese (Grande)", quantidade: 1, preco: 15 },
-                { id: 40, nome: "Coca-Cola 2L", quantidade: 1, preco: 15 },
-            ],
-            total: 90,
-        },
-        {
-            codigo: "US3PQ8", status: "novo", criadoEm: new Date(agora - 30 * 60000).toISOString(),
-            cliente: "Seu João Pereira", telefone: "(51) 98123-4567",
-            tipoEntrega: "Retirada", retirada: "Hoje às 12:00",
-            pagamento: "Dinheiro (troco para R$ 200)", frete: 0, desconto: 0,
-            itens: [
-                { id: 10, nome: "Vazio", quantidade: 1, preco: 70 },
-                { id: 24, nome: "Espeto misto Xicho", quantidade: 1, preco: 55 },
-                { id: 30, nome: "Porção de arroz (Grande)", quantidade: 2, preco: 8 },
-            ],
-            total: 141,
-        },
-    ];
-}
 
 // ─── IMPLEMENTAÇÃO ───────────────────────────────────────────────────────────
 const CHAVE_DEMO = "usina_demo_v1";
@@ -223,6 +36,7 @@ const DadosDemo = {
         let banco = null;
         try { banco = JSON.parse(localStorage.getItem(CHAVE_DEMO)); } catch (e) { banco = null; }
         if (!banco) banco = this._criarBancoInicial();
+        else window.UsinaSeed.completar(banco);
         return banco;
     },
     _gravar(banco) {
@@ -230,18 +44,7 @@ const DadosDemo = {
         catch (e) { console.warn("Não foi possível salvar no navegador:", e); alert("Atenção: o navegador está sem espaço para salvar. Tente usar fotos menores."); }
     },
     _criarBancoInicial() {
-        const idx = (lista, campo) => Object.fromEntries(lista.map((x, i) => [String(x[campo] ?? i), x]));
-        const comId = (lista, prefixo) => lista.map((x, i) => ({ ...x, docId: `${prefixo}${String(i).padStart(4, "0")}` }));
-        const banco = {
-            produtos: idx(SEED_PRODUTOS, "id"),
-            categorias: idx(SEED_CATEGORIAS, "id"),
-            cupons: idx(SEED_CUPONS, "id"),
-            configuracoes: { geral: SEED_CONFIG },
-            movimentacoes: idx(comId(gerarHistoricoDemo(), "m"), "docId"),
-            pedidos: idx(gerarPedidosDemo(), "codigo"),
-        };
-        this._gravar(banco);
-        return banco;
+        return window.UsinaSeed.criarBanco();
     },
     async listar(col) {
         const banco = this._ler();

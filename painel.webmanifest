@@ -1,0 +1,13 @@
+{
+  "name": "Painel – Usina dos Assados",
+  "short_name": "Usina Painel",
+  "start_url": "admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f1d1b",
+  "theme_color": "#1f1d1b",
+  "icons": [
+    { "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

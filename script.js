@@ -1208,22 +1208,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (tipoEntrega === "entrega" && !(enc && enc.data > isoHoje(0))) contarTeleHoje();
         lembrarCliente();
 
-        // Registra o pedido para aparecer no painel da Dani
+        // Registra o pedido para aparecer no painel da Usina
         try {
+            // Mesmo formato do painel (pedidos ao vivo, etapas, caixa e relatórios)
+            const hojeIso = new Date().toLocaleDateString("sv-SE");
+            const numeroDoDia = (await Dados.listar("pedidos")).filter((x) => x.dia === hojeIso).length + 1;
+            const bairroNome = tipoEntrega === "entrega" ? (fretes[$("bairro").value]?.bairro || "") : "";
+            const itensPainel = carrinho.map((i) => ({
+                nome: i.nome, tamanho: i.tamanho || "", quantidade: i.quantidade, preco: i.preco, produtoId: Number(i.id) || null,
+                detalhes: detalheItem(i) || "", extras: 0, adicionais: (i.adicionais || []).map((a) => String(a.nome || a)), opcao: i.opcao || "",
+            }));
             await Dados.salvar("pedidos", codigo, {
-                codigo, status: "novo", criadoEm: new Date().toISOString(),
-                cliente: $("cliente-nome").value.trim(), telefone: $("cliente-telefone").value,
-                tipoEntrega: ent.titulo,
-                bairro: tipoEntrega === "entrega" ? (fretes[$("bairro").value]?.bairro || "") : "",
-                endereco: tipoEntrega === "entrega" ? [ruaENumero(), $("referencia").value.trim()].filter(Boolean).join(" — ") : "",
+                numero: numeroDoDia, codigo, dia: hojeIso, criadoEm: new Date().toISOString(), origem: "site",
+                tipo: tipoEntrega === "entrega" ? "entrega" : "retirada", bairro: bairroNome,
+                cliente: $("cliente-nome").value.trim(), telefone: $("cliente-telefone").value.replace(/\D/g, ""),
+                endereco: tipoEntrega === "entrega" ? { rua: [ruaENumero(), $("referencia").value.trim()].filter(Boolean).join(" — "), numero: "", bairro: bairroNome, cep: "" } : null,
                 retirada: tipoEntrega === "retirada" ? ent.linhas[0] : "",
-                ...(obsRet ? { retiradaObs: obsRet } : {}),
-                ...(endPromo ? { enderecoCliente: endPromo } : {}),
-                pagamento, observacao: obs,
-                ...(formaPag === "Dividir" ? { pixParte: dividido().pix, cartaoParte: dividido().cartao } : {}),
-                itens: carrinho.map((i) => ({ id: i.id, nome: i.nome + (detalheItem(i) ? ` (${detalheItem(i)})` : ""), quantidade: i.quantidade, preco: i.preco, ...(i.opcao ? { opcao: i.opcao } : {}), ...(i.adicionais ? { adicionais: i.adicionais } : {}) })),
-                subtotal: c.subtotal, desconto: c.desconto, frete: c.frete, teleTerceirizada: c.taxaTele || 0, segundaTele: c.segundaTele || 0, total: c.total,
-                ...(enc ? { encomenda: { data: enc.data, ...(!teleNoDia(config, enc.data) ? { folga: true } : {}), tipo: enc.natal ? "natal" : "encomenda", percentual: enc.pct, sinal: enc.sinal, restante: enc.restante, sinalPago: false } } : {}),
+                observacoes: [obs, obsRet, tipoEntrega === "retirada" && ent.linhas[0] ? `Retirada: ${ent.linhas[0]}` : ""].filter(Boolean).join(" · "),
+                talher: false, troco: "", pagamento, status: "recebido", pago: false,
+                itens: itensPainel, qtdItens: itensPainel.reduce((a, x) => a + x.quantidade, 0),
+                subtotal: c.subtotal, desconto: c.desconto, taxaEntrega: c.frete, total: c.total,
+                ...(enc ? { encomenda: { data: enc.data, tipo: "encomenda", percentual: enc.pct, sinal: enc.sinal, restante: enc.restante, sinalPago: false } } : {}),
             });
         } catch (e) {
             console.warn("Pedido enviado pelo WhatsApp, mas não foi registrado no painel:", e);

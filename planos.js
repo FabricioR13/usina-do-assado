@@ -1,17 +1,17 @@
 // ═════════════════════════════════════════════════════════════════════════════
 //  PLANOS DA DEMONSTRAÇÃO — Prata, Ouro e Diamante (TF Solutions)
 //  O cliente troca o plano no topo do painel e vê na hora o que cada um libera.
-//  Só existe na demonstração: num cliente de verdade, o painel vem com o plano contratado.
+//  O que é de um plano acima fica com cadeado. Só existe na demonstração.
 // ═════════════════════════════════════════════════════════════════════════════
 (() => {
     const NIVEL = { prata: 1, ouro: 2, diamante: 3 };
     const CHAVE_PLANO = "usina_plano_demo";
-    const WHATS_TF = typeof TF_SOLUTIONS_WHATSAPP !== "undefined" ? TF_SOLUTIONS_WHATSAPP : "5551982165186";
+    const WHATS_TF = "5551982165186";
 
-    // Mesmos planos e valores da tabela da TF Solutions
+    // Valores da promoção de lançamento (mensalidade + implantação)
     const PLANOS = [
         {
-            id: "prata", nome: "Prata", emoji: "🥈", mensal: 97, etiqueta: "Catálogo e pedidos no WhatsApp",
+            id: "prata", nome: "Prata", emoji: "🥈", mensal: 67, implantacao: 197, etiqueta: "Catálogo e pedidos no WhatsApp",
             resumo: "Sua vitrine online: produtos organizados num link e pedidos prontos no WhatsApp.",
             itens: [
                 "Catálogo com fotos, preços e categorias, com a cara da sua marca",
@@ -27,8 +27,8 @@
             bonus: ["Painel com o seu logo, instalado no celular como aplicativo"],
         },
         {
-            id: "ouro", nome: "Ouro", emoji: "🥇", mensal: 147, destaque: true, etiqueta: "Mais escolhido: avisos, impressora e post do dia",
-            resumo: "Pedidos e divulgação no controle, para quem vende todo dia.",
+            id: "ouro", nome: "Ouro", emoji: "🥇", mensal: 97, implantacao: 297, destaque: true, etiqueta: "Mais escolhido: avisos, impressora e post do dia",
+            resumo: "Pedidos e divulgação no controle, para quem vende todo fim de semana.",
             itens: [
                 "Tudo do plano Prata",
                 "Confirmação e aviso ao cliente no WhatsApp a cada etapa do pedido",
@@ -42,12 +42,12 @@
             bonus: ["Post do dia pronto para os grupos e o status", "Kit de lançamento: arte anunciando o seu catálogo novo e QR Code para imprimir, feitos pela TF"],
         },
         {
-            id: "diamante", nome: "Diamante", emoji: "💎", mensal: 247, etiqueta: "Balcão, estoque e relatórios",
+            id: "diamante", nome: "Diamante", emoji: "💎", mensal: 167, implantacao: 497, etiqueta: "Balcão, estoque e relatórios",
             resumo: "A loja completa na sua mão: balcão, online, estoque e relatórios.",
             itens: [
                 "Tudo do plano Ouro",
                 "PDV para vendas no balcão",
-                "Controle de estoque do que aparece no site",
+                "Controle de estoque",
                 "Relatórios com gráficos e clientes que mais compram",
                 "Pedido marcado como pago indo direto para o caixa, endereço para o motoboy e pedidos do WhatsApp lançados no painel",
                 "4 alterações de layout por mês e atendimento prioritário",
@@ -58,92 +58,60 @@
     ];
     const planoPor = (id) => PLANOS.find((p) => p.id === id);
     const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 });
+    const precoTexto = (p) => `${reais(p.mensal)}/mês + implantação de ${reais(p.implantacao)}`;
 
-    // O que cada tela do painel precisa e o que ela faz (texto do cadeado)
+    // Telas inteiras do painel (id da aba → plano mínimo e o que ela faz)
     const PAGINAS = {
-        post: { plano: "ouro", titulo: "Post do dia", texto: "Marque o que tem no fim de semana e a imagem para os grupos e o status fica pronta sozinha, com o link do cardápio." },
-        vender: { plano: "diamante", titulo: "PDV: vendas no balcão", texto: "Venda de balcão com troco, que já baixa o estoque e entra no caixa do dia." },
-        caixa: { plano: "diamante", titulo: "Caixa: entradas e saídas", texto: "Vendas do site e do balcão entram sozinhas. Você anota carne, carvão, gás e bebidas e vê quanto sobrou." },
-        relatorio: { plano: "diamante", titulo: "Relatório do mês", texto: "Lucro do mês, mais vendidos, dias e horários de pico e para onde foi o dinheiro, com PDF e envio pelo WhatsApp." },
+        disponivel: { plano: "ouro", titulo: "Ingredientes e adicionais", texto: "Adicionais pagos, sabores e o que tem hoje: liga e desliga na hora, e o site já mostra." },
+        post: { plano: "ouro", titulo: "Post do dia", texto: "Escolha o que tem no fim de semana e a imagem para os grupos e o status fica pronta sozinha, com o link do cardápio." },
+        cupons: { plano: "ouro", titulo: "Cupons de desconto", texto: "Crie cupons (ex.: USINA10) para o cliente usar no carrinho do site." },
+        avaliacoes: { plano: "ouro", titulo: "Avaliações dos clientes", texto: "O link de avaliação vai junto do \"Entregue\". Você escolhe quais aparecem no site e leva o cliente para avaliar no Google." },
+        pdv: { plano: "diamante", titulo: "PDV: vendas no balcão", texto: "Venda de balcão com troco e várias formas de pagamento, que já baixa o estoque e entra no caixa do dia." },
+        estoque: { plano: "diamante", titulo: "Controle de estoque", texto: "Carnes, frango, carvão, bebidas e embalagens: baixa sozinho com as vendas, avisa o que está acabando e monta a lista de compras." },
+        painel: { plano: "diamante", titulo: "Painel do mês", texto: "Vendas, despesas, lucro, ticket médio, mais vendidos e margem de cada produto, com o relatório do mês em PDF." },
+        caixa: { plano: "diamante", titulo: "Entradas e saídas", texto: "Pedidos pagos e vendas do balcão entram sozinhos. Você lança carne, carvão, gás e bebidas e vê quanto sobrou." },
+        relatorio: { plano: "diamante", titulo: "Relatório", texto: "Vendas por dia, horários de pico, dia da semana × horário, clientes que mais compram e formas de pagamento." },
     };
 
-    // Partes de telas liberadas (seletor → plano mínimo e texto)
+    // Partes de telas (seletor → plano mínimo). mini = só o selo no canto.
     const PARTES = [
-        // Início
-        { sel: "#pg-inicio .cartao-demanda", plano: "ouro", texto: "Pausa com aviso de muitos pedidos: o site avisa que as respostas podem demorar." },
-        { sel: "#pg-inicio .chamada-post", plano: "ouro", texto: "Post do dia pronto para os grupos e o status (bônus do Ouro)." },
-        { sel: "#pg-inicio .grupo-resumo-inicio", plano: "diamante", texto: "Quanto entrou, saiu e sobrou hoje, o que precisa preparar e os movimentos do dia." },
-        { sel: '#pg-inicio .atalho[data-ir="vender"]', plano: "diamante", mini: true },
-        { sel: "#pg-inicio #atalho-gasto", plano: "diamante", mini: true },
-        // Pedidos: aviso ao cliente a cada etapa e impressão são do Ouro
-        { sel: "#lista-pedidos .btn-avisar", plano: "ouro", mini: true },
-        { sel: "#lista-pedidos .btn-imprimir-demo", plano: "ouro", mini: true },
-        // Produtos
-        { sel: "#pg-estoque .aviso-estoque-plano", plano: "diamante", texto: "Controle de quantidade: botões + e −, aviso de \"acabando\" e o produto sai do site sozinho quando acaba." },
-        { sel: '#filtro-estoque [data-filtro="baixo"]', plano: "diamante", mini: true },
-        { sel: "#jn-produto .linha-estoque", plano: "diamante", texto: "Quantidade em estoque e aviso de \"acabando\"." },
-        { sel: "#jn-produto details.mais-opcoes", plano: "ouro", texto: "Tamanhos (P e G), sabores, adicionais, combos e produtos sob encomenda." },
-        // Celular
-        { sel: '#pg-mais .atalho[data-ir="post"]', plano: "ouro", mini: true },
-        { sel: '#pg-mais .atalho[data-ir="relatorio"]', plano: "diamante", mini: true },
+        // Pedidos
+        { sel: "#tab-pedidos .btn-confirmar", plano: "ouro", mini: true },
+        { sel: "#tab-pedidos .ped-acoes a[href*='wa.me']:not(.btn-motoboy)", plano: "ouro", mini: true },
+        { sel: "#tab-pedidos .ped-acoes button[onclick^='imprimirPedido']", plano: "ouro", mini: true },
+        { sel: "#btn-impressora", plano: "ouro", mini: true },
+        { sel: "#tab-pedidos .btn-motoboy", plano: "diamante", mini: true },
+        { sel: "#tab-pedidos .ped-pago", plano: "diamante", mini: true },
+        { sel: "#tab-pedidos .ped-controles button[onclick='abrirNovoPedido()']", plano: "diamante", mini: true },
+        // Produto: tamanhos/adicionais
+        { sel: "#modal-produto .form-group.usina-adicionais", plano: "ouro", texto: "Sabores, opções e adicionais pagos (ex.: farofa, ponto da carne)." },
     ];
-    // Blocos dos Ajustes, achados pelo título
-    const AJUSTES = [
-        { titulo: "Cupons", plano: "ouro", texto: "Cupons de desconto para o cliente usar no carrinho." },
-        { titulo: "Mensagens para a cliente", plano: "ouro", texto: "Confirmação e aviso ao cliente no WhatsApp a cada etapa do pedido." },
-        { titulo: "Período só retirada", plano: "ouro", texto: "Bloqueio de horários e datas especiais só com retirada." },
-        { titulo: "Encomendas e sinal", plano: "ouro", texto: "Encomendas com data e sinal." },
-        { titulo: "Vitrine de Natal", esconder: true },
+    // Blocos das Configurações, achados pelo texto do rótulo
+    const CONFIG = [
+        { rotulo: "Mensagens para o cliente", h3: true, plano: "ouro", texto: "Confirmação e aviso ao cliente no WhatsApp a cada etapa do pedido, com o seu jeito de escrever." },
+        { rotulo: "Link de avaliação no Google", plano: "ouro", texto: "Link do seu Google na mensagem de \"Entregue\" e no site." },
+        { rotulo: "Bloquear um horário do dia", plano: "ouro", texto: "Bloqueio de horários (ex.: pausa do almoço)." },
+        { rotulo: "PIX para o cliente pagar", plano: "ouro", texto: "Chave Pix na mensagem de confirmação, com o código copia e cola." },
     ];
 
     let plano = localStorage.getItem(CHAVE_PLANO);
     if (!NIVEL[plano]) plano = "diamante";
     const liberado = (min) => NIVEL[plano] >= NIVEL[min];
 
-    // ── Monta as peças que não existem no HTML original ──────────────────────
+    // ── Peças que não existem no HTML original ───────────────────────────────
     function prepararHtml() {
-        // Início: junta as chaves num grupo só e o resumo do dia em outro
-        const inicio = document.getElementById("pg-inicio");
-        if (inicio && !inicio.querySelector(".grupo-chaves-inicio")) {
-            const chaves = [...inicio.querySelectorAll(":scope > label.interruptor, :scope > .tele-momento-hora")];
-            if (chaves.length) {
-                const g = document.createElement("div");
-                g.className = "grupo-chaves-inicio";
-                chaves[0].before(g);
-                chaves.forEach((c) => g.appendChild(c));
-            }
-            const sub = [...inicio.querySelectorAll(":scope > .subtitulo")].find((p) => /Resumo de hoje/.test(p.textContent));
-            if (sub) {
-                const g = document.createElement("div");
-                g.className = "grupo-resumo-inicio";
-                sub.before(g);
-                const partes = [sub, inicio.querySelector(":scope > .cartoes-numeros"), inicio.querySelector(":scope > #linha-mes"),
-                    ...[...inicio.querySelectorAll(":scope > .bloco")]];
-                partes.filter(Boolean).forEach((c) => g.appendChild(c));
-                // os atalhos ficam fora do grupo (cada um tem o seu cadeado)
-                const atalhos = g.querySelector(".atalhos");
-                if (atalhos) g.before(atalhos);
-            }
+        const conf = document.getElementById("tab-config");
+        if (conf) {
+            CONFIG.forEach((c) => {
+                let bloco = null;
+                if (c.h3) bloco = [...conf.querySelectorAll("h3")].find((h) => h.textContent.includes(c.rotulo))?.parentElement;
+                else bloco = [...conf.querySelectorAll(".form-group > label")].find((l) => l.textContent.includes(c.rotulo))?.parentElement;
+                if (!bloco) return;
+                bloco.dataset.planoMin = c.plano;
+                bloco.dataset.planoTexto = c.texto;
+            });
         }
-        // Produtos: faixa explicando o controle de estoque
-        const est = document.getElementById("pg-estoque");
-        if (est && !est.querySelector(".aviso-estoque-plano")) {
-            const d = document.createElement("div");
-            d.className = "aviso-estoque-plano bloco";
-            d.innerHTML = '<p><b>Controle de estoque ligado.</b> Use + e − para a quantidade de cada produto. Quando acaba, ele aparece como "Acabou" no site.</p>';
-            est.querySelector(".subtitulo")?.after(d);
-        }
-        // Janela do produto: marca as linhas de estoque e de encomenda
-        document.getElementById("jp-estoque")?.closest(".linha-2")?.classList.add("linha-estoque");
-        // Ajustes: marca cada bloco pelo título
-        const blocos = [...document.querySelectorAll("#pg-ajustes > .bloco")];
-        AJUSTES.forEach((a) => {
-            const b = a.primeiro ? blocos[0] : blocos.find((x) => x.querySelector("h2")?.textContent.includes(a.titulo));
-            if (!b) return;
-            if (a.esconder) { b.classList.add("plano-escondido"); return; }
-            b.dataset.planoMin = a.plano;
-            b.dataset.planoTexto = a.texto;
-        });
+        // Produto: área de tamanhos, sabores e adicionais
     }
 
     // ── Barra de planos no topo ──────────────────────────────────────────────
@@ -153,11 +121,14 @@
         barra.innerHTML = `
             <span class="bp-rotulo"><i class="fa-solid fa-eye"></i> Demonstração · veja o painel no plano:</span>
             <div class="bp-botoes" role="radiogroup" aria-label="Plano">
-                ${PLANOS.map((p) => `<button type="button" role="radio" data-plano="${p.id}" class="bp-${p.id}">${p.emoji} ${p.nome}<small>${reais(p.mensal)}/mês</small></button>`).join("")}
+                ${PLANOS.map((p) => `<button type="button" role="radio" data-plano="${p.id}" class="bp-${p.id}">
+                    <span class="bp-nome">${p.emoji} ${p.nome}</span>
+                    <span class="bp-mensal">${reais(p.mensal)}<small>/mês</small></span>
+                    <span class="bp-impl">Implantação ${reais(p.implantacao)}</span>
+                </button>`).join("")}
             </div>
             <button type="button" class="bp-comparar" id="bp-comparar"><i class="fa-solid fa-table-columns"></i> Comparar planos</button>`;
-        const topo = document.querySelector("#app .topo");
-        topo.after(barra);
+        document.querySelector("#app .topbar").after(barra);
         barra.addEventListener("click", (e) => {
             const b = e.target.closest("[data-plano]");
             if (b) trocarPlano(b.dataset.plano);
@@ -173,9 +144,9 @@
         j.hidden = true;
         j.innerHTML = `
             <div class="comparativo" role="dialog" aria-modal="true" aria-labelledby="cmp-titulo">
-                <button class="janela-fechar" type="button" data-cmp-fechar aria-label="Fechar">&times;</button>
+                <button class="cmp-fechar" type="button" data-cmp-fechar aria-label="Fechar">&times;</button>
                 <h2 id="cmp-titulo">Escolha o plano do tamanho da sua loja</h2>
-                <p class="cmp-sub">Valores a partir de, por mês. A implantação é combinada na proposta, conforme o tamanho do projeto.</p>
+                <p class="cmp-sub">Mensalidade + implantação (pagamento único para deixar tudo pronto com a cara da Usina).</p>
                 <div class="cmp-grade">
                     ${PLANOS.map((p) => `
                     <div class="cmp-plano cmp-${p.id}${p.destaque ? " destaque" : ""}">
@@ -184,13 +155,13 @@
                         <h3>${p.emoji} ${p.nome}</h3>
                         <p class="cmp-etiqueta">${p.etiqueta}</p>
                         <p class="cmp-resumo">${p.resumo}</p>
-                        <p class="cmp-preco"><small class="cmp-apartir">a partir de</small>${reais(p.mensal)}<small>/mês</small></p>
-                        <p class="cmp-impl">+ implantação combinada na proposta</p>
+                        <p class="cmp-preco">${reais(p.mensal)}<small>/mês</small></p>
+                        <p class="cmp-impl">Implantação: <strong>${reais(p.implantacao)}</strong></p>
                         <ul>${p.itens.map((i) => `<li><i class="fa-solid fa-check"></i> ${i}</li>`).join("")}</ul>
                         <p class="cmp-bonus-titulo">🎁 Bônus</p>
                         <ul class="cmp-bonus">${p.bonus.map((i) => `<li><i class="fa-solid fa-gift"></i> ${i}</li>`).join("")}</ul>
-                        <button type="button" class="btn btn-claro" data-cmp-ver="${p.id}"><i class="fa-solid fa-eye"></i> Ver o painel no ${p.nome}</button>
-                        <a class="btn btn-ouro" target="_blank" rel="noopener" href="https://wa.me/${WHATS_TF}?text=${encodeURIComponent(`Olá! Vi a demonstração da Usina dos Assados e quero o plano ${p.nome}.`)}"><i class="fa-brands fa-whatsapp"></i> Quero o ${p.nome}</a>
+                        <button type="button" class="btn btn-ghost" data-cmp-ver="${p.id}"><i class="fa-solid fa-eye"></i> Ver o painel no ${p.nome}</button>
+                        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://wa.me/${WHATS_TF}?text=${encodeURIComponent(`Olá! Vi a demonstração da Usina dos Assados e quero o plano ${p.nome}.`)}"><i class="fa-brands fa-whatsapp"></i> Quero o ${p.nome}</a>
                     </div>`).join("")}
                 </div>
                 <p class="cmp-rodape">Sistema desenvolvido por TF Solutions · Cachoeirinha/RS</p>
@@ -218,22 +189,23 @@
                     ${titulo ? `<strong>${titulo}</strong>` : ""}
                     <p>${texto || ""}</p>
                     <div class="trava-botoes">
-                        <button type="button" class="btn btn-ouro" data-liberar="${p.id}"><i class="fa-solid fa-unlock"></i> Ver no plano ${p.nome}</button>
-                        <button type="button" class="btn btn-claro" data-comparar>Comparar planos</button>
+                        <button type="button" class="btn btn-primary" data-liberar="${p.id}"><i class="fa-solid fa-unlock"></i> Ver no plano ${p.nome}</button>
+                        <button type="button" class="btn btn-ghost" data-comparar>Comparar planos</button>
                     </div>
-                    <small>${p.emoji} ${p.nome}: ${reais(p.mensal)}/mês + implantação combinada na proposta</small>
+                    <small>${p.emoji} ${p.nome}: ${precoTexto(p)}</small>
                </div>`;
         d.addEventListener("click", (e) => {
             e.preventDefault(); e.stopPropagation();
             const l = e.target.closest("[data-liberar]");
             if (l) return trocarPlano(l.dataset.liberar);
-            if (e.target.closest("[data-comparar]") || mini) return mini ? mostrarAvisoMini(min) : abrirComparativo();
+            if (mini) return mostrarAvisoMini(min);
+            if (e.target.closest("[data-comparar]")) abrirComparativo();
         });
         return d;
     }
     function mostrarAvisoMini(min) {
         const p = planoPor(min);
-        if (confirm(`🔒 Este recurso é do plano ${p.nome} (${reais(p.mensal)}/mês).\n\nQuer ver o painel no plano ${p.nome}?`)) trocarPlano(min);
+        if (confirm(`🔒 Este recurso é do plano ${p.nome} (${precoTexto(p)}).\n\nQuer ver o painel no plano ${p.nome}?`)) trocarPlano(min);
     }
     function travar(el, min, titulo, texto, mini) {
         if (el.classList.contains("trava")) return;
@@ -246,6 +218,11 @@
         document.querySelectorAll(".trava").forEach((el) => { el.classList.remove("trava", "trava-mini", "trava-bloco", "trava-pagina"); delete el.dataset.travaPlano; });
         document.querySelectorAll(".trava-icone").forEach((i) => i.remove());
     }
+    const botoesDaAba = (tab) => [
+        ...document.querySelectorAll(`.sidebar .side-btn[onclick*="'${tab}'"]`),
+        ...document.querySelectorAll(`#bottom-nav [data-bn="${tab}"]`),
+        ...document.querySelectorAll(`#tab-mais .atalho[onclick*="'${tab}'"]`),
+    ];
 
     function aplicar() {
         destravarTudo();
@@ -257,26 +234,29 @@
             b.classList.toggle("ativo", ativo);
             b.setAttribute("aria-checked", ativo ? "true" : "false");
         });
-        // Telas inteiras
-        Object.entries(PAGINAS).forEach(([pg, info]) => {
+        Object.entries(PAGINAS).forEach(([tab, info]) => {
             if (liberado(info.plano)) return;
-            const sec = document.getElementById("pg-" + pg);
+            const sec = document.getElementById("tab-" + tab);
             if (sec) {
                 sec.classList.add("trava", "trava-pagina");
                 sec.dataset.travaPlano = info.plano;
                 sec.prepend(capa(info.plano, info.titulo, info.texto));
             }
-            document.querySelectorAll(`#menu button[data-pagina="${pg}"]`).forEach((b) => {
+            botoesDaAba(tab).forEach((b) => {
                 const i = document.createElement("i");
                 i.className = "fa-solid fa-lock trava-icone trava-" + info.plano;
                 b.appendChild(i);
             });
         });
-        // Partes
-        PARTES.forEach((t) => document.querySelectorAll(t.sel).forEach((el) => { if (!liberado(t.plano)) travar(el, t.plano, "", t.texto, t.mini); }));
-        document.querySelectorAll("#pg-ajustes > .bloco[data-plano-min]").forEach((b) => {
+        aplicarPartes();
+        document.querySelectorAll("#tab-config [data-plano-min]").forEach((b) => {
             if (!liberado(b.dataset.planoMin)) travar(b, b.dataset.planoMin, "", b.dataset.planoTexto);
         });
+    }
+    function aplicarPartes() {
+        PARTES.forEach((t) => document.querySelectorAll(t.sel).forEach((el) => {
+            if (!liberado(t.plano) && !el.classList.contains("trava") && !el.closest(".trava-pagina")) travar(el, t.plano, "", t.texto, t.mini);
+        }));
     }
 
     function trocarPlano(novo) {
@@ -298,73 +278,18 @@
         timerAviso = setTimeout(() => t.classList.remove("visivel"), 2600);
     }
 
-
-    // ── Impressão do pedido (plano Ouro): cupom de 80 mm numa janela de impressão ──
-    function adicionarImprimir() {
-        if (typeof pedidos === "undefined") return;
-        document.querySelectorAll("#lista-pedidos article.pedido").forEach((art) => {
-            if (art.querySelector(".btn-imprimir-demo")) return;
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "btn btn-claro btn-pequeno btn-imprimir-demo";
-            b.innerHTML = '<i class="fa-solid fa-print"></i> Imprimir pedido';
-            b.addEventListener("click", () => imprimirPedido(art.dataset.doc));
-            (art.querySelector(".pedido-corpo") || art).appendChild(b);
-        });
-    }
-    function imprimirPedido(docId) {
-        const p = (typeof pedidos !== "undefined" ? pedidos : []).find((x) => x.docId === docId);
-        if (!p) return;
-        const w = window.open("", "_blank", "width=380,height=640");
-        if (!w) return;
-        const d = w.document;
-        d.title = "Pedido " + (p.codigo || "");
-        const st = d.createElement("style");
-        st.textContent = "body{font-family:monospace;width:72mm;margin:0 auto;padding:8px;font-size:13px}h1{font-size:16px;text-align:center;margin:4px 0}p{margin:3px 0}hr{border:0;border-top:1px dashed #000}.l{display:flex;justify-content:space-between;gap:8px}.t{font-weight:bold;font-size:15px}";
-        d.head.appendChild(st);
-        const add = (tag, txt, cls) => { const e = d.createElement(tag); if (txt !== undefined) e.textContent = txt; if (cls) e.className = cls; d.body.appendChild(e); return e; };
-        const linha = (a, b, cls) => { const e = add("div", undefined, "l" + (cls ? " " + cls : "")); const x = d.createElement("span"); x.textContent = a; const y = d.createElement("span"); y.textContent = b; e.append(x, y); };
-        const brl = (v) => (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-        add("h1", "USINA DOS ASSADOS");
-        add("p", "Pedido " + (p.codigo || "") + " · " + new Date(p.criadoEm || Date.now()).toLocaleString("pt-BR"));
-        add("hr");
-        add("p", "Cliente: " + (p.cliente || ""));
-        add("p", "Telefone: " + (p.telefone || ""));
-        add("p", p.tipoEntrega === "Entrega" ? "ENTREGA: " + (p.endereco || "") + " — " + (p.bairro || "") : "RETIRADA: " + (p.retirada || ""));
-        add("hr");
-        (p.itens || []).forEach((i) => linha(i.quantidade + "x " + i.nome, brl(i.preco * i.quantidade)));
-        add("hr");
-        if (Number(p.frete)) linha("Entrega", brl(p.frete));
-        if (Number(p.desconto)) linha("Desconto", "- " + brl(p.desconto));
-        linha("TOTAL", brl(p.total), "t");
-        add("p", "Pagamento: " + (p.pagamento || ""));
-        if (p.observacoes) add("p", "Obs.: " + p.observacoes);
-        add("hr");
-        add("p", "Sistema TF Solutions");
-        w.setTimeout(() => w.print(), 300);
-    }
-
-    // O painel redesenha listas (ex.: estoque) — os cadeados de partes que somem voltam aqui
+    // O painel redesenha listas (pedidos ao vivo) — os cadeados das partes voltam aqui
     const observador = new MutationObserver(() => {
         clearTimeout(observador._t);
-        observador._t = setTimeout(() => {
-            adicionarImprimir();
-            PARTES.forEach((t) => document.querySelectorAll(t.sel).forEach((el) => {
-                if (!liberado(t.plano) && !el.classList.contains("trava")) travar(el, t.plano, "", t.texto, t.mini);
-            }));
-        }, 60);
+        observador._t = setTimeout(aplicarPartes, 60);
     });
 
     function iniciar() {
         prepararHtml();
-        adicionarImprimir();
         montarBarra();
         montarComparativo();
         aplicar();
-        observador.observe(document.querySelector("#app .conteudo"), { childList: true, subtree: true });
-        // Na tela de login: lembrete de que é demonstração
-        const dica = document.getElementById("login-dica");
-        if (dica) dica.hidden = false;
+        observador.observe(document.getElementById("app"), { childList: true, subtree: true });
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
 })();
