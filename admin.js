@@ -20,16 +20,19 @@ let mesCaixa = inicioDoMes(new Date());
 let mesRel = inicioDoMes(new Date());
 
 const CATEGORIAS_SAIDA = [
-    { nome: "Ingredientes", icone: "fa-wheat-awn" },
+    { nome: "Carnes", icone: "fa-cow" },
+    { nome: "Frango", icone: "fa-drumstick-bite" },
+    { nome: "Carvão e lenha", icone: "fa-fire-flame-simple" },
+    { nome: "Bebidas", icone: "fa-wine-bottle" },
     { nome: "Embalagens", icone: "fa-box" },
-    { nome: "Gás", icone: "fa-fire-flame-simple" },
+    { nome: "Gás", icone: "fa-kitchen-set" },
     { nome: "Luz e água", icone: "fa-lightbulb" },
     { nome: "Entregador", icone: "fa-motorcycle" },
     { nome: "Aluguel", icone: "fa-house" },
     { nome: "Outros", icone: "fa-ellipsis" },
 ];
 const CATEGORIAS_ENTRADA = [
-    { nome: "Encomenda", icone: "fa-cake-candles" },
+    { nome: "Evento / encomenda", icone: "fa-utensils" },
     { nome: "Venda por fora", icone: "fa-hand-holding-dollar" },
     { nome: "Outros", icone: "fa-ellipsis" },
 ];
@@ -787,7 +790,6 @@ const AVISOS_CAMPOS = [
     ["retiradaTitulo", "⏳ Retirada · título do aviso", "Aparece para quem escolhe \"Vou buscar\".", 1],
     ["retiradaAviso", "⏳ Retirada · texto do aviso", "Use {tempo} para o tempo de preparo e {nome} para o seu nome.", 3],
     ["retiradaCiente", "⏳ Retirada · frase para a cliente marcar", "A cliente precisa marcar essa frase para continuar.", 1],
-    ["semBalcao", "🏠 Retirada · sem balcão de atendimento", "Aparece para quem escolhe \"Vou buscar\" e depois que o pedido é enviado.", 3],
     ["seloPagamento", "🔒 Pagamento · aviso de segurança", "Aparece na etapa de pagamento do carrinho. Use {nome} para o seu nome.", 3],
     ["altaDemanda", "🚨 Alta demanda · aviso no site", "Aparece no topo do site quando você liga \"Alta demanda\".", 2],
     ["altaDemandaPedido", "🚨 Alta demanda · frase na mensagem de pedido aceito", "Vai no fim da mensagem de pedido aceito, só com \"Alta demanda\" ligada.", 2],
@@ -2398,11 +2400,11 @@ async function excluirCupom() {
 // A ordem da lista é a ordem que as clientes veem no site. Tudo salva na hora
 // (setas), sem botão de salvar, para a Dani não esquecer.
 const ICONES_CAT = [
-    ["fa-mug-hot", "Café"], ["fa-mug-saucer", "Xícara"], ["fa-bread-slice", "Pão"], ["fa-cake-candles", "Bolo"],
-    ["fa-cookie", "Cuca"], ["fa-cookie-bite", "Bolacha"], ["fa-ice-cream", "Doce"], ["fa-candy-cane", "Bala"],
-    ["fa-burger", "Salgado"], ["fa-pizza-slice", "Pastel"], ["fa-bowl-food", "Prato"], ["fa-snowflake", "Congelado"],
-    ["fa-gifts", "Natal"], ["fa-gift", "Presente"], ["fa-heart", "Coração"], ["fa-star", "Estrela"],
-    ["fa-leaf", "Natural"], ["fa-jar", "Pote"], ["fa-wine-bottle", "Bebida"], ["fa-tag", "Outro"],
+    ["fa-drumstick-bite", "Frango"], ["fa-cow", "Gado"], ["fa-bacon", "Suíno"], ["fa-fire-flame-simple", "Churrasco"],
+    ["fa-utensils", "À la minuta"], ["fa-bowl-rice", "Acompanhamento"], ["fa-bowl-food", "Prato"], ["fa-leaf", "Salada"],
+    ["fa-burger", "Lanche"], ["fa-pizza-slice", "Petisco"], ["fa-bread-slice", "Pão"], ["fa-ice-cream", "Sobremesa"],
+    ["fa-bottle-water", "Bebida"], ["fa-wine-bottle", "Cerveja"], ["fa-mug-hot", "Café"], ["fa-snowflake", "Congelado"],
+    ["fa-gift", "Kit / combo"], ["fa-star", "Destaque"], ["fa-heart", "Favorito"], ["fa-tag", "Outro"],
 ];
 const idCat = (c) => c.id || c.docId;
 const produtosDaCat = (id) => produtos.filter((p) => p.categoria === id);

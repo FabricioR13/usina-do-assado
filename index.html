@@ -24,8 +24,8 @@
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="icones.css?v=20261221">
     <link rel="stylesheet" href="style.css?v=20261219f" />
     <title>Usina dos Assados — Churrasco, à la minuta e petiscos</title>
 </head>
@@ -198,6 +198,8 @@
             <li data-etapa="1" class="ativa"><span>1</span> Itens</li>
             <li data-etapa="2"><span>2</span> Entrega</li>
             <li data-etapa="3"><span>3</span> Pagamento</li>
+            <li data-etapa="4"><span>4</span> Dados</li>
+            <li data-etapa="5"><span>5</span> Resumo</li>
         </ol>
 
         <div class="carrinho-conteudo" id="carrinho-conteudo">
@@ -283,7 +285,6 @@
                     <div class="caixa-retirada" id="caixa-retirada">
                         <p><strong data-aviso="retiradaTitulo">⏳ Importante: espere a confirmação antes de vir buscar.</strong></p>
                         <p data-aviso="retiradaAviso">Depois que você enviar o pedido, a gente leva de <b id="aviso-retirada-tempo">15 a 30 minutos</b> para preparar e embalar. Avisamos <b>no WhatsApp</b> quando estiver pronto. Por favor, só venha depois da nossa mensagem. 💛</p>
-                        <p class="sem-balcao" data-aviso="semBalcao"></p>
                         <label class="ciente"><input type="checkbox" id="retirada-ciente"> <span data-aviso="retiradaCiente">Entendi, vou esperar a confirmação do horário para buscar</span></label>
                     </div>
                     <div class="campo">
@@ -291,6 +292,35 @@
                         <textarea id="retirada-obs" rows="2" placeholder="Ex.: só consigo depois das 15h; se precisar, posso buscar em outro horário" maxlength="300"></textarea>
                     </div>
                 </div>
+            </section>
+
+            <!-- Etapa 3 -->
+            <section class="etapa" data-etapa="3" hidden>
+                <p class="selo-pagamento" data-aviso="seloPagamento"></p>
+                <div class="enc-pagamento" id="enc-pagamento" hidden></div>
+                <h4 id="titulo-pagamento">Como vai pagar?</h4>
+                <div class="pagamentos">
+                    <label class="pagamento selecionado"><input type="radio" name="pagamento" value="Pix" checked> <i class="fa-brands fa-pix" aria-hidden="true"></i> Pix</label>
+                    <label class="pagamento"><input type="radio" name="pagamento" value="Cartão (maquininha na entrega)"> <i class="fa-regular fa-credit-card" aria-hidden="true"></i> Cartão <small>(na entrega)</small></label>
+                    <label class="pagamento"><input type="radio" name="pagamento" value="Dinheiro"> <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> Dinheiro</label>
+                    <label class="pagamento"><input type="radio" name="pagamento" value="Dividir"> <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Pix + Cartão <small>(parte em cada)</small></label>
+                </div>
+                <div class="campo campo-dividir" id="campo-dividir" hidden>
+                    <label for="valor-pix-parte">Quanto vai pagar no Pix?</label>
+                    <div class="dividir-linha">
+                        <span class="dividir-rs">R$</span>
+                        <input type="text" id="valor-pix-parte" placeholder="Ex: 20,00" inputmode="decimal" autocomplete="off">
+                    </div>
+                    <p class="dividir-resto" id="dividir-resto"></p>
+                </div>
+                <div class="campo" id="campo-troco" hidden>
+                    <label for="troco">Troco para quanto? <small>(deixe vazio se não precisar)</small></label>
+                    <input type="number" id="troco" placeholder="Ex: 50" min="0" inputmode="decimal">
+                </div>
+            </section>
+
+            <!-- Etapa 4 -->
+            <section class="etapa" data-etapa="4" hidden>
                 <h4>Seus dados</h4>
                 <div class="campo">
                     <label for="cliente-nome">Seu nome</label>
@@ -321,29 +351,9 @@
                 </div>
             </section>
 
-            <!-- Etapa 3 -->
-            <section class="etapa" data-etapa="3" hidden>
-                <p class="selo-pagamento" data-aviso="seloPagamento"></p>
-                <div class="enc-pagamento" id="enc-pagamento" hidden></div>
-                <h4 id="titulo-pagamento">Como vai pagar?</h4>
-                <div class="pagamentos">
-                    <label class="pagamento selecionado"><input type="radio" name="pagamento" value="Pix" checked> <i class="fa-brands fa-pix" aria-hidden="true"></i> Pix</label>
-                    <label class="pagamento"><input type="radio" name="pagamento" value="Cartão (maquininha na entrega)"> <i class="fa-regular fa-credit-card" aria-hidden="true"></i> Cartão <small>(na entrega)</small></label>
-                    <label class="pagamento"><input type="radio" name="pagamento" value="Dinheiro"> <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> Dinheiro</label>
-                    <label class="pagamento"><input type="radio" name="pagamento" value="Dividir"> <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Pix + Cartão <small>(parte em cada)</small></label>
-                </div>
-                <div class="campo campo-dividir" id="campo-dividir" hidden>
-                    <label for="valor-pix-parte">Quanto vai pagar no Pix?</label>
-                    <div class="dividir-linha">
-                        <span class="dividir-rs">R$</span>
-                        <input type="text" id="valor-pix-parte" placeholder="Ex: 20,00" inputmode="decimal" autocomplete="off">
-                    </div>
-                    <p class="dividir-resto" id="dividir-resto"></p>
-                </div>
-                <div class="campo" id="campo-troco" hidden>
-                    <label for="troco">Troco para quanto? <small>(deixe vazio se não precisar)</small></label>
-                    <input type="number" id="troco" placeholder="Ex: 50" min="0" inputmode="decimal">
-                </div>
+            <!-- Etapa 5 -->
+            <section class="etapa" data-etapa="5" hidden>
+                <h4>Confira seu pedido</h4>
                 <div class="resumo" id="resumo"></div>
             </section>
 
@@ -362,7 +372,6 @@
                 <div class="caixa-retirada" id="sucesso-retirada" hidden>
                     <p><strong data-aviso="retiradaTitulo">⏳ Aguarde a confirmação para buscar</strong></p>
                     <p data-aviso="retiradaAviso">A gente leva de <b id="sucesso-retirada-tempo">15 a 30 minutos</b> para preparar e embalar. Avisamos no WhatsApp quando estiver pronto. Só venha depois da nossa mensagem. 💛</p>
-                    <p class="sem-balcao" data-aviso="semBalcao"></p>
                 </div>
                 <button type="button" class="btn btn-ouro btn-largo" id="novo-pedido">Fazer outro pedido</button>
             </section>

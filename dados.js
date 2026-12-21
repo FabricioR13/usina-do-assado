@@ -550,7 +550,7 @@ const AVISOS_PADRAO = {
     retiradaAviso: "{nome} vai confirmar pelo WhatsApp se consegue deixar seu pedido pronto nesse horário, ou combinar outro com você. Por favor, só venha buscar depois da confirmação dela. 💛",
     retiradaCiente: "Entendi, vou esperar a confirmação do horário para buscar",
     pausa: "{nome} deu uma pausa e volta já. Você pode olhar o cardápio; os pedidos pelo site voltam em seguida.",
-    semBalcao: "🏠 Aqui não temos balcão de atendimento: trabalhamos só com tele-entrega e retirada com horário combinado. Quando chegar, avise pelo WhatsApp e aguarde, por favor. Não precisa buzinar: temos câmeras e já vemos quando você chega. 💛",
+    semBalcao: "",
     seloPagamento: "🔒 Nenhum pagamento é feito pelo site: aqui você só escolhe como vai pagar. Você paga direto para {nome}: no Pix, pelo app do seu banco, ou com cartão ou dinheiro na hora de receber ou buscar. Não pedimos dados do cartão, senha nem dados bancários, e não precisa baixar nada.",
     altaDemanda: "⏳ Estamos com alta demanda: podemos levar até 10 minutos para responder.",
     altaDemandaPedido: "Talvez seu pedido possa demorar um pouco devido à nossa alta demanda. Aguarde que logo você estará recebendo seu pedido. 💛",

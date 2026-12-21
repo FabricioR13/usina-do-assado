@@ -3,15 +3,15 @@
    Paleta: madeira escura + bege do logo + brasa
    ═══════════════════════════════════════════════════════════ */
 :root {
-    --cacau: #26150d;
-    --cacau-2: #3a2216;
-    --cacau-3: #4d2e1d;
-    --creme: #fbf3e4;
-    --creme-2: #f4e2c2;
+    --cacau: #1f1d1b;
+    --cacau-2: #2c2926;
+    --cacau-3: #3b3733;
+    --creme: #f7f3ec;
+    --creme-2: #efe6d6;
     --branco: #ffffff;
-    --ouro: #e07a26;
-    --ouro-claro: #f3d39a;
-    --ouro-escuro: #8a3f17;
+    --ouro: #b8321f;
+    --ouro-claro: #f0d7a4;
+    --ouro-escuro: #7d1f12;
     --texto: #2b211c;
     --texto-suave: #6b5a4f;
     --linha: #e7dac3;
@@ -20,9 +20,9 @@
     --whats: #1fa855;
     --sombra: 0 6px 22px rgba(60, 40, 20, .10);
     --sombra-forte: 0 14px 40px rgba(28, 21, 18, .25);
-    --raio: 16px;
+    --raio: 10px;
     --fonte-titulo: "Alfa Slab One", Georgia, serif;
-    --fonte: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fonte: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -538,3 +538,43 @@ main { padding: 1.5rem clamp(1rem, 4vw, 3rem) 1rem; max-width: 1280px; margin: 0
 .aviso-flutuante.fixo span { flex: 1; }
 .aviso-fechar { flex-shrink: 0; width: 34px; height: 34px; margin: -.3rem -.3rem 0 0; border: 0; border-radius: 50%; background: var(--ouro); color: var(--cacau); font-size: 1.5rem; font-weight: 800; line-height: 1; cursor: pointer; }
 .rotulo-endereco { margin: 0 0 .2rem; }
+
+/* ═══ Identidade Usina dos Assados: carvão + brasa + madeira (botões sólidos, cantos mais retos) ═══ */
+.btn-ouro { background: var(--ouro) !important; color: #fff !important; border: none; box-shadow: 0 6px 16px rgba(184, 50, 31, .28); letter-spacing: .01em; }
+.btn-ouro:hover { background: var(--ouro-escuro) !important; }
+.btn-ouro i { color: #fff !important; }
+.btn-ouro:disabled { background: #d6d0c8 !important; color: #807870 !important; box-shadow: none; }
+
+/* Hero escuro, foto da brasa de fundo (layout próprio da Usina) */
+.hero { position: relative; overflow: hidden; grid-template-columns: 1fr; background: var(--cacau); color: var(--creme); min-height: 440px; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,19,18,.97) 0%, rgba(20,19,18,.88) 45%, rgba(20,19,18,.35) 100%); z-index: 1; }
+.hero-texto { position: relative; z-index: 2; max-width: 620px; }
+.hero h1 { color: #fff; letter-spacing: .01em; }
+.hero p { color: #d9d2c7; }
+.hero-tag { background: transparent; color: var(--ouro-claro); border: 1.5px solid var(--ouro-claro); border-radius: 6px; }
+.hero-selos { color: #d9d2c7; }
+.hero-selos i { color: var(--ouro-claro); }
+.hero-selos a:hover { color: #fff; }
+.hero-fotos { position: absolute; inset: 0; height: auto; z-index: 0; }
+.hero-foto { border: none; border-radius: 0; box-shadow: none; }
+.hero-foto.f1 { position: absolute; inset: 0 0 0 auto; width: 70%; height: 100%; aspect-ratio: auto; transform: none; left: auto; top: 0; }
+.hero-foto.f2, .hero-foto.f3 { display: none; }
+.hero .btn-contorno { color: #fff; border-color: rgba(255,255,255,.7); background: transparent; }
+@media (max-width: 760px) {
+  .hero { min-height: 0; padding-top: 11rem; }
+  .hero::after { background: linear-gradient(180deg, rgba(20,19,18,.2) 0%, rgba(20,19,18,.85) 38%, rgba(20,19,18,.98) 60%); }
+  .hero-foto.f1 { width: 100%; height: 62%; }
+}
+/* Faixa de brasa sob o topo */
+.topo { border-bottom: 3px solid var(--ouro) !important; }
+.chip, .busca input { border-radius: 8px; }
+.chip.ativo { background: var(--ouro); color: #fff; border-color: var(--ouro); }
+.chip.ativo i { color: #fff; }
+.titulo-secao::after { height: 3px; background: linear-gradient(90deg, var(--ouro) 0 60px, var(--linha) 60px); }
+.aviso-topo { background: var(--ouro) !important; color: #fff !important; }
+/* Carrinho em 5 etapas: número em cima, nome embaixo */
+.etapas { padding: .7rem .6rem; gap: .2rem; }
+.etapas li { flex: 1; flex-direction: column; gap: .2rem; font-size: .74rem; text-align: center; position: relative; }
+.etapas li:not(:last-child)::after { content: ""; position: absolute; top: 13px; left: calc(50% + 17px); right: calc(-50% + 17px); height: 2px; background: var(--linha); }
+.etapas li.feita:not(:last-child)::after { background: var(--ouro); }
+.etapas li.ativa span { color: #fff; }

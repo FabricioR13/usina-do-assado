@@ -792,7 +792,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             $("dica-frete").textContent = "";
         }
         atualizarEncomenda();
-        if (etapa === 3) renderResumo();
+        if (etapa === 5) renderResumo();
     };
 
     $("carrinho-itens").addEventListener("click", (e) => {
@@ -1003,6 +1003,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                     avisar("Nesse dia não abrimos para retirada. Escolha outro dia."); return false;
                 }
             }
+            return true;
+        }
+        if (etapa === 4) {
             if (!exigir(["cliente-nome", "cliente-telefone"])) return false;
             const probTel = problemaWhats($("cliente-telefone").value);
             if (probTel) {
@@ -1033,9 +1036,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             li.classList.toggle("feita", k < n);
         });
         $("voltar").hidden = n === 1;
-        $("avancar").hidden = n === 3;
-        $("enviar").hidden = n !== 3;
-        if (n === 3) renderResumo();
+        $("avancar").hidden = n === 5;
+        $("enviar").hidden = n !== 5;
+        if (n === 5) renderResumo();
         $("carrinho-conteudo").scrollTop = 0;
     };
 
@@ -1145,7 +1148,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const gerarCodigo = () => {
         const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        let s = "OL";
+        let s = "US";
         for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
         return s;
     };
@@ -1253,7 +1256,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     $("barra-carrinho").addEventListener("click", abrirCarrinho);
     $("carrinho-fechar").addEventListener("click", fecharCarrinho);
     $("fundo-carrinho").addEventListener("click", fecharCarrinho);
-    $("avancar").addEventListener("click", () => { if (validarEtapa() && etapa < 3) mostrarEtapa(etapa + 1); });
+    $("avancar").addEventListener("click", () => { if (validarEtapa() && etapa < 5) mostrarEtapa(etapa + 1); });
     $("voltar").addEventListener("click", () => { if (etapa > 1) mostrarEtapa(etapa - 1); });
     $("enviar").addEventListener("click", enviarPedido);
     $("novo-pedido").addEventListener("click", novoPedido);

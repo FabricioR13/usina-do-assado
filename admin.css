@@ -3,14 +3,14 @@
    Pensado para uso fácil: letras grandes, botões grandes, poucas telas.
    ═══════════════════════════════════════════════════════════ */
 :root {
-    --cacau: #26150d;
-    --cacau-2: #3a2216;
-    --creme: #fbf3e4;
-    --creme-2: #f4e2c2;
+    --cacau: #1f1d1b;
+    --cacau-2: #2c2926;
+    --creme: #f7f3ec;
+    --creme-2: #efe6d6;
     --branco: #fff;
-    --ouro: #e07a26;
-    --ouro-claro: #f3d39a;
-    --ouro-escuro: #8a3f17;
+    --ouro: #b8321f;
+    --ouro-claro: #f0d7a4;
+    --ouro-escuro: #7d1f12;
     --texto: #2b211c;
     --suave: #6b5a4f;
     --linha: #e6d8bf;
@@ -21,9 +21,9 @@
     --azul: #2c5d8f;
     --whats: #1fa855;
     --sombra: 0 4px 18px rgba(60, 40, 20, .09);
-    --raio: 18px;
+    --raio: 12px;
     --fonte-titulo: "Alfa Slab One", Georgia, serif;
-    --fonte: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fonte: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: var(--fonte); font-size: 18px; line-height: 1.45; color: var(--texto); background: var(--creme); -webkit-font-smoothing: antialiased; }
@@ -902,3 +902,9 @@ body.cmp-aberto { overflow: hidden; }
 .cmp-plano ul.cmp-bonus li i { color: var(--ouro); }
 .btn-imprimir-demo { margin-top: .5rem; }
 .trava-mini > .trava-capa .trava-selo { transform: translate(6px, -13px); }
+
+/* ═══ Identidade Usina dos Assados: carvão + brasa + madeira (botões sólidos, cantos mais retos) ═══ */
+.btn-ouro { background: var(--ouro) !important; color: #fff !important; border: none; box-shadow: 0 6px 16px rgba(184, 50, 31, .28); letter-spacing: .01em; }
+.btn-ouro:hover { background: var(--ouro-escuro) !important; }
+.btn-ouro i { color: #fff !important; }
+.btn-ouro:disabled { background: #d6d0c8 !important; color: #807870 !important; box-shadow: none; }
