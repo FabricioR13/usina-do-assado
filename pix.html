@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Pagar com Pix · Usina dos Assados</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!--
+        Página de pagamento Pix do pedido. Chega pelo link da mensagem que a Dani manda
+        pelo painel. Lê a chave e o nome em configuracoes/geral e monta o Pix "copia e cola"
+        com o valor e o número do pedido. Não confirma o pagamento sozinha: a Dani confere
+        no app do banco e toca em "Pix recebido" no painel.
+    -->
+    <style>
+        :root { --cacau: #1c1512; --ouro: #c9972e; --ouro-escuro: #8f6818; --creme: #fbf6ec; --linha: #e7dac3; --suave: #6b5a4f; --verde: #1f9d55; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: "Nunito", system-ui, sans-serif; background: var(--creme); color: #2b211c; min-height: 100vh; padding: 20px 16px 32px; display: flex; justify-content: center; }
+        main { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 14px; }
+        .topo { text-align: center; }
+        .topo img { height: 86px; width: auto; }
+        h1 { font-family: "Alfa Slab One", Georgia, serif; font-size: 1.25rem; color: var(--cacau); margin-top: 6px; }
+        .sub { font-size: .92rem; color: var(--suave); }
+        .card { background: #fff; border: 1px solid var(--linha); border-radius: 18px; padding: 18px; box-shadow: 0 12px 30px rgba(60, 40, 20, .1); display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+        .valor { font-size: 2.1rem; font-weight: 800; color: var(--ouro-escuro); }
+        .valor small { display: block; font-size: .85rem; font-weight: 700; color: var(--suave); }
+        #qr { background: #fff; padding: 8px; border-radius: 12px; border: 1px solid var(--linha); }
+        #qr img, #qr canvas { display: block; width: 210px !important; height: 210px !important; }
+        button, .btn { font: inherit; font-weight: 800; border: 0; border-radius: 12px; padding: 15px; width: 100%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-size: 1rem; }
+        .copiar { background: linear-gradient(135deg, #e9c66b, #c9972e); color: var(--cacau); }
+        .copiar.ok, .claro.ok { background: var(--verde); color: #fff; }
+        .claro { background: #f3e8d4; color: var(--cacau); }
+        .whats { background: #1fa855; color: #fff; }
+        .dados { width: 100%; font-size: .92rem; text-align: left; border-top: 1px dashed var(--linha); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+        .dados div { display: flex; justify-content: space-between; gap: 10px; }
+        .dados span { color: var(--suave); }
+        .dados strong { text-align: right; overflow-wrap: anywhere; }
+        .passos { font-size: .9rem; color: var(--suave); text-align: left; line-height: 1.5; padding-left: 20px; }
+        .aviso { font-size: .82rem; color: var(--suave); line-height: 1.45; }
+        .erro { font-size: 1rem; color: #b23a2a; text-align: center; }
+        .rodape { text-align: center; font-size: .78rem; color: #a08f80; }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="topo">
+            <img src="assets/logo-usina.png" alt="Usina dos Assados">
+            <h1 id="titulo">Pagamento com Pix</h1>
+            <p class="sub" id="subtitulo">Carregando…</p>
+        </div>
+
+        <div class="card" id="card" hidden>
+            <div class="valor" id="valor"></div>
+            <div id="qr" aria-label="QR Code do Pix"></div>
+            <button class="copiar" id="btn-copiar"><i class="fa-regular fa-copy"></i> Copiar código Pix</button>
+            <ol class="passos">
+                <li>Toque em <strong>Copiar código Pix</strong></li>
+                <li>No app do seu banco, escolha <strong>Pix › Pix Copia e Cola</strong></li>
+                <li>Cole, confira o valor e o nome, e confirme</li>
+            </ol>
+            <div class="dados" id="dados"></div>
+            <button class="claro" id="btn-chave"><i class="fa-solid fa-key"></i> Copiar só a chave Pix</button>
+            <a class="btn whats" id="btn-comprovante" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Avisar que paguei</a>
+            <p class="aviso">Depois de pagar, mande o comprovante no WhatsApp. O pagamento é conferido pela loja direto no banco 🧡</p>
+        </div>
+        <p class="erro" id="erro" hidden></p>
+        <p class="rodape">Usina dos Assados · pagamento direto para a loja</p>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="dados.js?v=20261213a"></script>
+    <script src="pix.js?v=20261213a"></script>
+    <script>
+        const $ = (id) => document.getElementById(id);
+        const params = new URLSearchParams(location.search);
+        const codigo = (params.get("c") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 12);
+        const valor = Math.round(Number(String(params.get("v") || "").replace(",", ".")) * 100) / 100;
+        const brl = (v) => "R$ " + Number(v || 0).toFixed(2).replace(".", ",");
+        const esc = (t) => String(t || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const erro = (t) => { $("subtitulo").textContent = ""; $("erro").textContent = t; $("erro").hidden = false; };
+
+        async function copiar(texto, btn, rotuloOk) {
+            try { await navigator.clipboard.writeText(texto); }
+            catch (e) {
+                const ta = document.createElement("textarea"); ta.value = texto; document.body.appendChild(ta); ta.select();
+                try { document.execCommand("copy"); } catch (e2) {} ta.remove();
+            }
+            const antes = btn.innerHTML;
+            btn.classList.add("ok"); btn.innerHTML = `<i class="fa-solid fa-check"></i> ${rotuloOk}`;
+            setTimeout(() => { btn.classList.remove("ok"); btn.innerHTML = antes; }, 2500);
+        }
+
+        (async () => {
+            let cfg;
+            try { cfg = (await Dados.obter("configuracoes", "geral")) || {}; }
+            catch (e) { erro("Não consegui carregar os dados do Pix. Confira sua internet e abra o link de novo."); return; }
+            const loja = cfg.nomeLoja || "Usina dos Assados";
+            if (!cfg.chavePix || !cfg.pixNome) { erro("O pagamento por Pix ainda não está disponível por aqui. Fale com a gente pelo WhatsApp 🧡"); return; }
+
+            const pix = gerarPixCopiaECola({ chave: cfg.chavePix, nome: cfg.pixNome, cidade: cfg.pixCidade || "Cachoeirinha", valor: valor > 0 ? valor : 0, txid: codigo });
+            $("titulo").textContent = codigo ? `Pagamento do pedido nº ${codigo}` : "Pagamento com Pix";
+            $("subtitulo").textContent = loja;
+            $("valor").innerHTML = valor > 0 ? `${brl(valor)}<small>valor a pagar</small>` : `<small>Digite no app do banco o valor combinado</small>`;
+            try { new QRCode($("qr"), { text: pix, width: 210, height: 210, correctLevel: QRCode.CorrectLevel.M }); } catch (e) { $("qr").hidden = true; }
+            $("dados").innerHTML = `
+                <div><span>Recebedor</span><strong>${esc(cfg.pixNome)}</strong></div>
+                ${cfg.pixBanco ? `<div><span>Banco</span><strong>${esc(cfg.pixBanco)}</strong></div>` : ""}
+                <div><span>Chave Pix</span><strong>${esc(formatarChavePix(cfg.chavePix))}</strong></div>`;
+            $("btn-copiar").onclick = () => copiar(pix, $("btn-copiar"), "Copiado! Cole no app do banco");
+            $("btn-chave").onclick = () => copiar(String(cfg.chavePix).trim(), $("btn-chave"), "Chave copiada!");
+            const tel = String(cfg.whatsapp || "").replace(/\D/g, "");
+            if (tel) $("btn-comprovante").href = `https://wa.me/${tel}?text=${encodeURIComponent(`Oi! Já fiz o Pix do pedido${codigo ? " nº " + codigo : ""}${valor > 0 ? " (" + brl(valor) + ")" : ""} 🧡 Vou mandar o comprovante.`)}`;
+            else $("btn-comprovante").hidden = true;
+            $("card").hidden = false;
+        })();
+    </script>
+</body>
+</html>

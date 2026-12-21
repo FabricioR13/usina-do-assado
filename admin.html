@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#26150D">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css?v=20261219f">
+    <title>Painel — Usina dos Assados</title>
+</head>
+
+<body>
+    <!-- ═══ LOGIN ═══ -->
+    <div id="tela-login" class="tela-login">
+        <div class="login-caixa">
+            <img src="assets/logo-usina.png" alt="Usina dos Assados" class="login-logo">
+            <h1>Usina dos Assados</h1>
+            <p class="login-sub">Painel da loja</p>
+            <p id="login-texto">Bem-vindo! Digite sua senha para entrar.</p>
+            <div class="campo" id="campo-email">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" autocomplete="username">
+            </div>
+            <div class="campo">
+                <label for="login-senha">Senha</label>
+                <input type="password" id="login-senha" autocomplete="current-password" inputmode="numeric">
+            </div>
+            <p class="login-erro" id="login-erro" hidden>Senha incorreta. Tente de novo.</p>
+            <button class="btn btn-ouro btn-grande" id="login-entrar"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button>
+            <button type="button" class="login-esqueci" id="login-esqueci" hidden>Esqueci minha senha</button>
+            <p class="login-dica" id="login-dica" hidden>Demonstração: a senha é <strong>1234</strong></p>
+            <a class="login-tf" href="#" id="login-tf" target="_blank" rel="noopener"><img src="assets/tf-solutions-logo.jpg" alt=""> Sistema TF Solutions</a>
+        </div>
+    </div>
+
+    <!-- ═══ APLICATIVO ═══ -->
+    <div id="app" class="app" hidden>
+        <header class="topo">
+            <div class="topo-marca">
+                <img src="assets/logo-usina.png" alt="" id="topo-logo">
+                <div>
+                    <strong>Usina dos Assados</strong>
+                    <small id="topo-data"></small>
+                </div>
+            </div>
+            <div class="topo-acoes">
+                <button class="topo-btn topo-alerta" id="btn-alerta" title="Som de pedidos novos"><i class="fa-solid fa-bell-slash"></i><span>Som desligado</span></button>
+                <a href="index.html" target="_blank" class="topo-btn" title="Ver o site"><i class="fa-solid fa-store"></i><span>Ver site</span></a>
+                <button class="topo-btn" id="sair" title="Sair"><i class="fa-solid fa-right-from-bracket"></i><span>Sair</span></button>
+            </div>
+        </header>
+
+        <nav class="menu" id="menu">
+            <button data-pagina="inicio" class="ativo"><i class="fa-solid fa-house"></i><span>Início</span></button>
+            <button data-pagina="vender"><i class="fa-solid fa-cash-register"></i><span>Vender</span></button>
+            <button data-pagina="pedidos"><i class="fa-solid fa-bell"></i><span>Pedidos</span><b class="menu-badge" id="badge-pedidos" hidden>0</b></button>
+            <button data-pagina="estoque"><i class="fa-solid fa-boxes-stacked"></i><span>Estoque</span></button>
+            <button data-pagina="categorias" class="so-desktop"><i class="fa-solid fa-layer-group"></i><span>Categorias</span></button>
+            <button data-pagina="post" class="so-desktop"><i class="fa-solid fa-camera-retro"></i><span>Post do dia</span></button>
+            <button data-pagina="caixa"><i class="fa-solid fa-wallet"></i><span>Caixa</span></button>
+            <button data-pagina="relatorio" class="so-desktop"><i class="fa-solid fa-chart-column"></i><span>Relatório</span></button>
+            <button data-pagina="ajustes" class="so-desktop"><i class="fa-solid fa-gear"></i><span>Ajustes</span></button>
+            <button data-pagina="mais" class="so-celular"><i class="fa-solid fa-ellipsis"></i><span>Mais</span></button>
+        </nav>
+
+        <main class="conteudo">
+            <!-- INÍCIO -->
+            <section class="pagina ativa" id="pg-inicio">
+                <h1 class="saudacao" id="saudacao"></h1>
+                <button class="chamada-post" data-ir="post">
+                    <i class="fa-solid fa-camera-retro"></i>
+                    <span><strong>Post do dia</strong><small>Marque o que tem hoje e a imagem para os grupos fica pronta sozinha.</small></span>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </button>
+                <label class="interruptor cartao-chuva cartao-pausa cartao-loja">
+                    <input type="checkbox" class="chave-loja-fechada">
+                    <span class="trilha"></span>
+                    <span><strong>🔒 Fechar a loja</strong><small class="texto-loja-fechada"></small></span>
+                </label>
+                <label class="interruptor cartao-chuva cartao-pausa">
+                    <input type="checkbox" class="chave-pausa">
+                    <span class="trilha"></span>
+                    <span><strong>⏸️ Pausar pedidos agora</strong><small class="texto-pausa"></small></span>
+                </label>
+<label class="interruptor cartao-chuva cartao-pausa cartao-almoco">
+                    <input type="checkbox" class="chave-almoco-retirada">
+                    <span class="trilha"></span>
+                    <span><strong>🏠 Hoje: aceitar pedidos no intervalo, só retirada</strong><small class="texto-almoco-retirada"></small></span>
+                </label>
+                <label class="interruptor cartao-chuva" id="cartao-chuva">
+                    <input type="checkbox" class="chave-chuva">
+                    <span class="trilha"></span>
+                    <span><strong>🌧️ Hoje está chovendo</strong><small class="texto-chuva"></small></span>
+                </label>
+                <label class="interruptor cartao-chuva cartao-demanda">
+                    <input type="checkbox" class="chave-alta-demanda">
+                    <span class="trilha"></span>
+                    <span><strong>🚨 Alta demanda</strong><small class="texto-alta-demanda"></small></span>
+                </label>
+                <label class="interruptor cartao-chuva cartao-encerrar">
+                    <input type="checkbox" class="chave-encerrar-tele">
+                    <span class="trilha"></span>
+                    <span><strong>🚲 Encerrar a tele-entrega de hoje</strong><small class="texto-encerrar-tele"></small></span>
+                </label>
+                <label class="interruptor cartao-chuva cartao-encerrar cartao-tele-momento">
+                    <input type="checkbox" class="chave-tele-momento">
+                    <span class="trilha"></span>
+                    <span><strong>🛵 No momento não temos tele</strong><small class="texto-tele-momento"></small></span>
+                </label>
+                <div class="tele-momento-hora"><span>Previsão de volta da tele</span><input type="time" class="tele-volta-hora" aria-label="Previsão de volta da tele"></div>
+                <label class="interruptor cartao-chuva cartao-terceirizada">
+                    <input type="checkbox" class="chave-terceirizada">
+                    <span class="trilha"></span>
+                    <span><strong>🛵 Tele terceirizada</strong><small class="texto-terceirizada"></small></span>
+                </label>
+                <label class="interruptor cartao-chuva cartao-ultimas">
+                    <input type="checkbox" class="chave-ultimas">
+                    <span class="trilha"></span>
+                    <span><strong>🔥 Mostrar "Últimas unidades"</strong><small class="texto-ultimas"></small></span>
+                </label>
+                <p class="subtitulo">Resumo de hoje</p>
+                <div class="cartoes-numeros">
+                    <div class="cartao-numero entrada"><i class="fa-solid fa-arrow-down"></i><span>Entrou hoje</span><strong id="hoje-entradas">R$ 0,00</strong></div>
+                    <div class="cartao-numero saida"><i class="fa-solid fa-arrow-up"></i><span>Saiu hoje</span><strong id="hoje-saidas">R$ 0,00</strong></div>
+                    <div class="cartao-numero saldo"><i class="fa-solid fa-piggy-bank"></i><span>Sobrou hoje</span><strong id="hoje-saldo">R$ 0,00</strong></div>
+                </div>
+                <p class="linha-mes" id="linha-mes"></p>
+
+                <div class="atalhos">
+                    <button class="atalho" data-ir="vender"><i class="fa-solid fa-cash-register"></i><span>Vender no balcão</span></button>
+                    <button class="atalho" data-ir="pedidos"><i class="fa-solid fa-bell"></i><span>Pedidos do site</span><b id="atalho-pedidos"></b></button>
+                    <button class="atalho" id="atalho-gasto"><i class="fa-solid fa-receipt"></i><span>Anotar um gasto</span></button>
+                    <button class="atalho" data-ir="estoque"><i class="fa-solid fa-boxes-stacked"></i><span>Atualizar estoque</span></button>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-triangle-exclamation"></i> Precisa produzir</h2>
+                    <div id="lista-produzir"></div>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-clock-rotate-left"></i> Movimentos de hoje</h2>
+                    <div id="lista-hoje"></div>
+                </div>
+            </section>
+
+            <!-- VENDER -->
+            <section class="pagina" id="pg-vender">
+                <h1 class="titulo-pagina"><i class="fa-solid fa-cash-register"></i> Vender no balcão</h1>
+                <p class="subtitulo">Toque nos produtos que a cliente levou.</p>
+                <div class="vender-layout">
+                    <div>
+                        <div class="busca"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="vender-busca" placeholder="Procurar produto"></div>
+                        <div class="abas" id="cat-vender"></div>
+                        <div class="grade-vender" id="grade-vender"></div>
+                    </div>
+                    <aside class="cesta" id="cesta">
+                        <h2><i class="fa-solid fa-basket-shopping"></i> Esta venda</h2>
+                        <div id="cesta-itens"></div>
+                        <div class="cesta-total"><span>Total</span><strong id="cesta-total">R$ 0,00</strong></div>
+                        <p class="rotulo">Como pagou?</p>
+                        <div class="botoes-escolha" id="cesta-pagamento">
+                            <button data-valor="Pix" class="ativo"><i class="fa-brands fa-pix"></i> Pix</button>
+                            <button data-valor="Dinheiro"><i class="fa-solid fa-money-bill-wave"></i> Dinheiro</button>
+                            <button data-valor="Cartão"><i class="fa-regular fa-credit-card"></i> Cartão</button>
+                        </div>
+                        <div class="campo" id="cesta-troco-campo" hidden>
+                            <label for="cesta-recebido">Quanto a cliente deu? (R$)</label>
+                            <input type="number" id="cesta-recebido" inputmode="decimal" min="0" step="0.01">
+                            <p class="troco" id="cesta-troco"></p>
+                        </div>
+                        <div class="campo">
+                            <label for="cesta-cliente">Nome da cliente <small>(opcional)</small></label>
+                            <input type="text" id="cesta-cliente">
+                        </div>
+                        <button class="btn btn-verde btn-grande" id="cesta-concluir"><i class="fa-solid fa-check"></i> Concluir venda</button>
+                        <button class="btn btn-claro" id="cesta-limpar"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                    </aside>
+                </div>
+                <button class="barra-cesta" id="barra-cesta" hidden><span id="barra-cesta-qtd"></span><strong>Fechar venda · <span id="barra-cesta-total"></span></strong></button>
+            </section>
+
+            <!-- PEDIDOS -->
+            <section class="pagina" id="pg-pedidos">
+                <h1 class="titulo-pagina"><i class="fa-solid fa-bell"></i> Pedidos do site</h1>
+                <p class="subtitulo">Pedidos que as clientes fizeram pelo site. Aceite, entregue e o caixa e o estoque se atualizam sozinhos.</p>
+                <div class="abas" id="abas-pedidos">
+                    <button data-status="novo" class="ativo">Novos <b id="qtd-novo"></b></button>
+                    <button data-status="confirmado">Em preparo <b id="qtd-confirmado"></b></button>
+                    <button data-status="saiu">Saiu / Pronto <b id="qtd-saiu"></b></button>
+                    <button data-status="encomendas"><i class="fa-regular fa-calendar"></i> Encomendas <b id="qtd-encomendas"></b></button>
+                    <button data-status="entregue">Entregues <b id="qtd-entregue"></b></button>
+                    <button data-status="cancelado">Cancelados <b id="qtd-cancelado"></b></button>
+                </div>
+                <div class="ped-dias">
+                    <button type="button" class="btn btn-claro ped-seta" id="ped-ant" aria-label="Dia anterior">‹</button>
+                    <label class="ped-dia-caixa"><span id="ped-dia-nome">Hoje</span><input type="date" id="ped-dia" aria-label="Escolher o dia"></label>
+                    <button type="button" class="btn btn-claro ped-seta" id="ped-prox" aria-label="Próximo dia">›</button>
+                </div>
+                <div class="ped-dias-atalhos">
+                    <button type="button" class="btn btn-claro btn-pequeno" id="ped-hoje" hidden><i class="fa-solid fa-calendar-day"></i> Voltar para hoje</button>
+                    <button type="button" class="btn btn-claro btn-pequeno" id="ped-todos"><i class="fa-solid fa-layer-group"></i> Todos os dias</button>
+                </div>
+                <p class="ped-outros-dias" id="ped-outros-dias" hidden></p>
+                <div id="lista-pedidos"></div>
+            </section>
+
+            <!-- ESTOQUE -->
+            <section class="pagina" id="pg-estoque">
+                <div class="titulo-com-botao">
+                    <h1 class="titulo-pagina"><i class="fa-solid fa-boxes-stacked"></i> Produtos e estoque</h1>
+                    <div class="titulo-botoes">
+                        <button class="btn btn-claro" data-ir="categorias"><i class="fa-solid fa-layer-group"></i> Categorias</button>
+                        <button class="btn btn-ouro" id="novo-produto"><i class="fa-solid fa-plus"></i> Novo produto</button>
+                    </div>
+                </div>
+                <p class="subtitulo">Use <b>+</b> quando produzir e <b>−</b> quando sair. Desligue "No site" para esconder um produto.</p>
+                <div class="busca-estoque">
+                    <div class="busca">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="estoque-busca" placeholder="Digite o começo do nome (ex: bolo, cuca, pão...)" autocomplete="off" aria-autocomplete="list" aria-controls="estoque-sugestoes">
+                        <button type="button" class="busca-limpar" id="estoque-limpar" hidden aria-label="Limpar busca"><i class="fa-solid fa-xmark"></i></button>
+                        <div class="busca-sugestoes" id="estoque-sugestoes" role="listbox" hidden></div>
+                    </div>
+                    <div class="busca-linha">
+                        <select id="estoque-categoria" aria-label="Filtrar por categoria"><option value="">Todas as categorias</option></select>
+                        <span id="estoque-contagem"></span>
+                    </div>
+                </div>
+                <div class="abas" id="filtro-estoque">
+                    <button data-filtro="todos" class="ativo">Todos</button>
+                    <button data-filtro="baixo">Acabando</button>
+                    <button data-filtro="fora">Fora do site</button>
+                </div>
+                <div class="bloco bloco-carregar" id="estoque-vazio" hidden>
+                    <h2><i class="fa-solid fa-cloud-arrow-up"></i> O cardápio ainda está vazio</h2>
+                    <p>O banco de dados começa sem nada. Toque abaixo para enviar o cardápio da Usina dos Assados (produtos, categorias e ajustes da loja) de uma vez só.</p>
+                    <button class="btn btn-ouro btn-grande" data-carregar-cardapio><i class="fa-solid fa-cloud-arrow-up"></i> Carregar cardápio inicial</button>
+                </div>
+                <div id="lista-estoque"></div>
+                <div class="barra-salvar" id="barra-salvar" hidden>
+                    <span class="barra-salvar-texto"><i class="fa-solid fa-pen"></i> <b id="barra-salvar-texto"></b><small>Ainda não está no site</small></span>
+                    <button class="btn btn-claro" id="desfazer-estoque">Desfazer</button>
+                    <button class="btn btn-ouro" id="salvar-estoque"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>
+                </div>
+            </section>
+
+            <!-- CATEGORIAS -->
+            <section class="pagina" id="pg-categorias">
+                <h1 class="titulo-pagina"><i class="fa-solid fa-layer-group"></i> Categorias e ordem do site</h1>
+                <p class="subtitulo">A ordem desta lista é a ordem que as clientes veem no site. Use as setas para subir ou descer. Salva sozinho.</p>
+
+
+                <button class="btn btn-ouro btn-grande cat-nova" id="cat-nova"><i class="fa-solid fa-plus"></i> Criar categoria nova</button>
+                <div id="lista-cat"></div>
+
+                <div class="bloco cat-vitrine-bloco">
+                    <label class="interruptor">
+                        <input type="checkbox" id="cat-vitrine">
+                        <span class="trilha"></span>
+                        <span><strong>Fotos de Natal passando no topo do site</strong><small>Desligue se quiser que as clientes vejam primeiro a primeira categoria da lista (ex.: os cafés). O Natal continua aparecendo no lugar dele na lista.</small></span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- POST DO DIA -->
+            <section class="pagina" id="pg-post">
+                <h1 class="titulo-pagina"><i class="fa-solid fa-camera-retro"></i> Post do dia</h1>
+                <p class="subtitulo">Marque o que tem hoje. A imagem e o texto para os grupos ficam prontos sozinhos.</p>
+
+                <div class="post-layout">
+                    <div class="post-coluna">
+                        <div class="bloco">
+                            <h2><span class="post-passo">1</span> O que tem hoje?</h2>
+                            <p class="post-ajuda">Toque no produto para tirar ou pôr no post. Use <b>+</b> e <b>−</b> para a quantidade, ou <b>Acabou</b> quando esgotar.</p>
+                            <div class="post-barra">
+                                <div class="abas" id="post-filtro">
+                                    <button data-filtro="todos" class="ativo">Todos</button>
+                                    <button data-filtro="post">No post</button>
+                                    <button data-filtro="encomenda">Encomendas / Natal</button>
+                                    <button data-filtro="esgotados">Esgotados</button>
+                                </div>
+                            </div>
+                            <div class="post-barra">
+                                <label class="post-todos"><input type="checkbox" id="post-marcar-todos"><span class="post-check"><i class="fa-solid fa-check"></i></span><span id="post-marcar-todos-texto">Marcar todos</span></label>
+                                <strong id="post-contagem"></strong>
+                            </div>
+                            <div id="post-lista"></div>
+                        </div>
+                        <button class="barra-cesta post-barra-ir" id="post-ir-imagem"><span id="post-ir-qtd"></span><strong>Ver a imagem <i class="fa-solid fa-arrow-down"></i></strong></button>
+                    </div>
+
+                    <div class="post-coluna post-coluna-direita" id="post-direita">
+                        <div class="bloco">
+                            <h2><span class="post-passo">2</span> Sua imagem, pronta para postar</h2>
+                            <div class="abas" id="post-formato">
+                                <button data-formato="grupo" class="ativo"><i class="fa-solid fa-users"></i> Para os grupos</button>
+                                <button data-formato="status"><i class="fa-solid fa-mobile-screen"></i> Para o status</button>
+                            </div>
+                            <div class="botoes-duplos post-ordem-botoes">
+                                <button class="btn btn-claro" id="post-ordem"><i class="fa-solid fa-sort"></i> Arrumar a ordem</button>
+                                <button class="btn btn-claro" id="post-misturar"><i class="fa-solid fa-shuffle"></i> Misturar</button>
+                            </div>
+                            <div class="post-previa" id="post-previa"></div>
+                            <p class="post-aviso" id="post-aviso-paginas" hidden></p>
+                            <button class="btn btn-whats btn-grande post-botao" id="post-compartilhar"><i class="fa-brands fa-whatsapp"></i> Compartilhar no WhatsApp</button>
+                            <div class="botoes-duplos post-botoes">
+                                <button class="btn btn-claro" id="post-baixar"><i class="fa-solid fa-download"></i> Salvar imagem</button>
+                                <button class="btn btn-claro" id="post-copiar"><i class="fa-regular fa-copy"></i> Copiar texto</button>
+                            </div>
+                            <button class="btn btn-ouro btn-grande post-botao post-separadas-btn" id="post-separadas"><i class="fa-solid fa-images"></i> Fotos separadas para o Status</button>
+                            <p class="post-aviso post-separadas-dica">Uma foto por produto, com o nome e o preço embaixo — para a cliente puxar a foto e perguntar "quero esse".</p>
+                        </div>
+
+                        <div class="bloco">
+                            <h2><span class="post-passo">3</span> Ajustes do post <small class="post-opcional">(opcional)</small></h2>
+                            <div class="campo"><label for="post-frase">Frase do topo</label><input type="text" id="post-frase" maxlength="32" placeholder="Disponível hoje"></div>
+                            <label class="interruptor"><input type="checkbox" id="post-preco" checked><span class="trilha"></span><span><strong>Mostrar os preços</strong></span></label>
+                            <label class="interruptor"><input type="checkbox" id="post-juntar" checked><span class="trilha"></span><span><strong>Juntar tamanhos do mesmo produto</strong><small>Ex.: "Torta de bolacha média" e "família" viram um cartão só, com os dois valores.</small></span></label>
+                            <label class="interruptor"><input type="checkbox" id="post-esgotados"><span class="trilha"></span><span><strong>Mostrar o que já esgotou</strong><small>Aparece com o carimbo "Esgotado" — ajuda a criar urgência.</small></span></label>
+                            <div class="campo">
+                                <label for="post-texto">Texto que vai junto <small>(pode editar)</small></label>
+                                <div class="abas" id="post-modelo-texto" role="group" aria-label="Tipo de texto">
+                                    <button data-modelo="lista" class="ativo">📋 Lista</button>
+                                    <button data-modelo="sobremesa">🍰 Sobremesa</button>
+                                    <button data-modelo="cafe">☕ Café</button>
+                                </div>
+                                <textarea id="post-texto" rows="12"></textarea>
+                                <button class="btn btn-claro btn-pequeno" id="post-texto-refazer" hidden><i class="fa-solid fa-rotate-left"></i> Voltar ao texto automático</button>
+                            </div>
+                            <div class="campo"><label for="post-link">Link do catálogo <small>(vai no texto)</small></label><input type="url" id="post-link" placeholder="https://..."></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAIXA -->
+            <section class="pagina" id="pg-caixa">
+                <h1 class="titulo-pagina"><i class="fa-solid fa-wallet"></i> Caixa: entradas e saídas</h1>
+                <div class="navegar-mes">
+                    <button id="caixa-mes-ant" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <strong id="caixa-mes-nome"></strong>
+                    <button id="caixa-mes-prox" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="cartoes-numeros">
+                    <div class="cartao-numero entrada"><i class="fa-solid fa-arrow-down"></i><span>Entradas</span><strong id="caixa-entradas"></strong></div>
+                    <div class="cartao-numero saida"><i class="fa-solid fa-arrow-up"></i><span>Saídas</span><strong id="caixa-saidas"></strong></div>
+                    <div class="cartao-numero saldo"><i class="fa-solid fa-piggy-bank"></i><span>Sobrou</span><strong id="caixa-saldo"></strong></div>
+                </div>
+                <div class="botoes-duplos">
+                    <button class="btn btn-verde btn-grande" id="nova-entrada"><i class="fa-solid fa-plus"></i> Anotar entrada</button>
+                    <button class="btn btn-vermelho btn-grande" id="nova-saida"><i class="fa-solid fa-minus"></i> Anotar gasto</button>
+                </div>
+                <div class="abas" id="filtro-caixa">
+                    <button data-filtro="todos" class="ativo">Tudo</button>
+                    <button data-filtro="entrada">Só entradas</button>
+                    <button data-filtro="saida">Só gastos</button>
+                </div>
+                <div id="lista-caixa"></div>
+            </section>
+
+            <!-- RELATÓRIO -->
+            <section class="pagina" id="pg-relatorio">
+                <h1 class="titulo-pagina"><i class="fa-solid fa-chart-column"></i> Relatório do mês</h1>
+                <div class="navegar-mes">
+                    <button id="rel-mes-ant" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <strong id="rel-mes-nome"></strong>
+                    <button id="rel-mes-prox" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="cartoes-numeros">
+                    <div class="cartao-numero entrada"><i class="fa-solid fa-arrow-down"></i><span>Vendeu</span><strong id="rel-entradas"></strong></div>
+                    <div class="cartao-numero saida"><i class="fa-solid fa-arrow-up"></i><span>Gastou</span><strong id="rel-saidas"></strong></div>
+                    <div class="cartao-numero saldo"><i class="fa-solid fa-piggy-bank"></i><span>Lucro</span><strong id="rel-lucro"></strong></div>
+                </div>
+                <p class="linha-mes" id="rel-frase"></p>
+                <div class="botoes-duplos">
+                    <button class="btn btn-whats" id="rel-whats"><i class="fa-brands fa-whatsapp"></i> Mandar resumo no WhatsApp</button>
+                    <button class="btn btn-claro" id="rel-imprimir"><i class="fa-solid fa-print"></i> Imprimir / salvar PDF</button>
+                </div>
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-chart-column"></i> Entradas e gastos por dia</h2>
+                    <div class="legenda"><span class="l-ent"></span> Entradas <span class="l-sai"></span> Gastos</div>
+                    <div class="grafico" id="rel-grafico"></div>
+                </div>
+                <div class="duas-colunas">
+                    <div class="bloco">
+                        <h2><i class="fa-solid fa-trophy"></i> Mais vendidos</h2>
+                        <div id="rel-top"></div>
+                    </div>
+                    <div class="bloco">
+                        <h2><i class="fa-solid fa-receipt"></i> Para onde foi o dinheiro</h2>
+                        <div id="rel-gastos"></div>
+                    </div>
+                </div>
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-credit-card"></i> Como as clientes pagaram</h2>
+                    <div id="rel-pagamentos"></div>
+                </div>
+            </section>
+
+            <!-- AJUSTES -->
+            <section class="pagina" id="pg-ajustes">
+                <h1 class="titulo-pagina"><i class="fa-solid fa-gear"></i> Ajustes da loja</h1>
+
+                <div class="bloco">
+                    <label class="interruptor grande">
+                        <input type="checkbox" id="aj-aberta">
+                        <span class="trilha"></span>
+                        <span><strong>Aceitando pedidos pelo site</strong><small>Desligue nos dias em que não for atender.</small></span>
+                    </label>
+                    <label class="interruptor grande">
+                        <input type="checkbox" class="chave-chuva">
+                        <span class="trilha"></span>
+                        <span><strong>🌧️ Hoje está chovendo</strong><small class="texto-chuva"></small></span>
+                    </label>
+                    <label class="interruptor grande cartao-encerrar">
+                        <input type="checkbox" class="chave-encerrar-tele">
+                        <span class="trilha"></span>
+                        <span><strong>🚲 Encerrar a tele-entrega de hoje</strong><small class="texto-encerrar-tele"></small></span>
+                    </label>
+                <label class="interruptor grande cartao-chuva cartao-encerrar cartao-tele-momento">
+                        <input type="checkbox" class="chave-tele-momento">
+                        <span class="trilha"></span>
+                        <span><strong>🛵 No momento não temos tele</strong><small class="texto-tele-momento"></small></span>
+                    </label>
+                    <div class="tele-momento-hora"><span>Previsão de volta da tele</span><input type="time" class="tele-volta-hora" aria-label="Previsão de volta da tele"></div>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-circle-pause"></i> Pausa e intervalo</h2>
+                    <label class="interruptor cartao-chuva cartao-pausa">
+                        <input type="checkbox" class="chave-pausa">
+                        <span class="trilha"></span>
+                        <span><strong>⏸️ Pausar pedidos agora</strong><small class="texto-pausa"></small></span>
+                    </label>
+                    <p class="rotulo">Intervalo de todo dia <small>(o site fecha sozinho nesse horário — deixe vazio se não tiver)</small></p>
+                    <div class="tele-horarios">
+                        <div class="tele-faixa"><span>Intervalo</span><input type="time" id="aj-intervalo-ini" aria-label="Intervalo começa às"><span>às</span><input type="time" id="aj-intervalo-fim" aria-label="Intervalo termina às"></div>
+                    </div>
+                    <p class="dica-madrugada" id="aj-dica-intervalo"></p>
+                    <label class="interruptor cartao-chuva cartao-pausa cartao-almoco">
+                        <input type="checkbox" class="chave-almoco-retirada">
+                        <span class="trilha"></span>
+                        <span><strong>🏠 Hoje: aceitar pedidos no intervalo, só retirada</strong><small class="texto-almoco-retirada"></small></span>
+                    </label>
+                    <div class="tele-horarios">
+                        <div class="tele-faixa"><span>Com o botão ligado, retirada a partir das</span><input type="time" id="aj-almoco-desde" aria-label="Retirada no intervalo a partir das"></div>
+                    </div>
+                    <label class="interruptor cartao-ultimas">
+                        <input type="checkbox" class="chave-ultimas">
+                        <span class="trilha"></span>
+                        <span><strong>🔥 Mostrar "Últimas unidades"</strong><small class="texto-ultimas"></small></span>
+                    </label>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-store"></i> Informações da loja</h2>
+                    <div class="campo"><label for="aj-nome">Nome da loja</label><input type="text" id="aj-nome"></div>
+                    <div class="campo"><label for="aj-dona">Seu nome (aparece no botão "Falar com...")</label><input type="text" id="aj-dona"></div>
+                    <div class="campo"><label for="aj-whats">WhatsApp que recebe os pedidos <small>(com 55 e DDD, só números)</small></label><input type="tel" id="aj-whats" placeholder="5551999999999"></div>
+                    <div class="campo"><label for="aj-endereco">Endereço para retirada</label><input type="text" id="aj-endereco"></div>
+                    <div class="campo"><label for="aj-aviso">Aviso no topo do site <small>(deixe vazio para esconder)</small></label><input type="text" id="aj-aviso"></div>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-motorcycle"></i> Entrega e frete</h2>
+                    <label class="interruptor"><input type="checkbox" id="aj-entrega"><span class="trilha"></span><span><strong>Fazer entregas</strong></span></label>
+                    <label class="interruptor"><input type="checkbox" id="aj-retirada"><span class="trilha"></span><span><strong>Cliente pode buscar</strong></span></label>
+                    <div class="linha-2">
+                        <div class="campo"><label for="aj-minimo">Pedido mínimo para entrega (R$)</label><input type="number" id="aj-minimo" min="0" step="1" inputmode="decimal"></div>
+                        <div class="campo"><label for="aj-gratis">Entrega grátis acima de (R$) <small>(0 = nunca)</small></label><input type="number" id="aj-gratis" min="0" step="1" inputmode="decimal"></div>
+                    </div>
+                    <p class="rotulo">Dias com tele-entrega <small>(nos dias desmarcados, o site oferece só retirada)</small></p>
+                    <div class="dias" id="aj-tele-dias"></div>
+                    <p class="rotulo">Horários da tele-entrega</p>
+                    <div class="tele-horarios">
+                        <div class="tele-faixa"><span>Manhã</span><input type="time" id="aj-tele1-ini" aria-label="Manhã: começa às"><span>às</span><input type="time" id="aj-tele1-fim" aria-label="Manhã: termina às"></div>
+                        <div class="tele-faixa"><span>Tarde</span><input type="time" id="aj-tele2-ini" aria-label="Tarde: começa às"><span>às</span><input type="time" id="aj-tele2-fim" aria-label="Tarde: termina às"></div>
+                    </div>
+                    <div class="linha-2">
+                        <div class="campo"><label for="aj-tele-chuva">Em dia de chuva, grátis até</label><input type="time" id="aj-tele-chuva"></div>
+                        <div class="campo"><label for="aj-tele-taxa">Valor da tele terceirizada (R$)</label><input type="number" id="aj-tele-taxa" min="0" step="0.5" inputmode="decimal"></div>
+                    </div>
+                    <div class="campo"><label for="aj-tele-segunda">Tele a partir do 2º pedido no mesmo dia (R$) <small>(a 1ª tele do dia é grátis · 0 = sempre grátis)</small></label><input type="number" id="aj-tele-segunda" min="0" step="0.5" inputmode="decimal"></div>
+                    <div class="campo"><label for="aj-taxa-retorno">Taxa de retorno quando ninguém atende (R$) <small>(somada quando você marca "Ninguém atendeu" · 0 = sem taxa)</small></label><input type="number" id="aj-taxa-retorno" min="0" step="0.5" inputmode="decimal"></div>
+                    <label class="interruptor">
+                        <input type="checkbox" class="chave-terceirizada">
+                        <span class="trilha"></span>
+                        <span><strong>🛵 Tele terceirizada depois do horário</strong><small class="texto-terceirizada"></small></span>
+                    </label>
+                    <p class="rotulo">Valor da entrega por bairro <small>(coloque 0 para grátis)</small></p>
+                    <div id="aj-fretes"></div>
+                    <button class="btn btn-claro" id="aj-add-bairro"><i class="fa-solid fa-plus"></i> Adicionar bairro</button>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-clock"></i> Horário de retirada</h2>
+                    <p class="rotulo">Dias em que abre</p>
+                    <div class="dias" id="aj-dias"></div>
+                    <div class="linha-2">
+                        <div class="campo"><label for="aj-hora-ini">Abre às</label><input type="time" id="aj-hora-ini"></div>
+                        <div class="campo"><label for="aj-hora-fim">Fecha às</label><input type="time" id="aj-hora-fim"></div>
+                    </div>
+                    <p class="dica-campo dica-madrugada" id="aj-dica-madrugada" hidden></p>
+                    <div class="campo"><label for="aj-tempo-preparo">Tempo para preparar o pedido <small>(aparece para a cliente que vai buscar)</small></label><input type="text" id="aj-tempo-preparo" placeholder="15 a 30 minutos"></div>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-ticket"></i> Cupons de desconto</h2>
+                    <div id="aj-cupons"></div>
+                    <button class="btn btn-claro" id="aj-add-cupom"><i class="fa-solid fa-plus"></i> Criar cupom</button>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-brands fa-pix"></i> Pix da loja</h2>
+                    <p class="grupo-ajuda">Vai nas mensagens para a cliente quando ela escolhe Pix (e no sinal das encomendas). Com o nome preenchido, a mensagem leva também um link com QR Code e o "copia e cola" com o valor certinho.</p>
+                    <div class="campo"><label for="aj-pix">Chave Pix</label><input type="text" id="aj-pix" placeholder="Ex.: CPF, CNPJ, telefone ou e-mail"></div>
+                    <div class="campo"><label for="aj-pix-nome">Nome de quem recebe <small>(igual ao do banco)</small></label><input type="text" id="aj-pix-nome" maxlength="60" placeholder="Ex.: Daniela da Silva"></div>
+                    <div class="linha-2">
+                        <div class="campo"><label for="aj-pix-banco">Banco</label><input type="text" id="aj-pix-banco" maxlength="40" placeholder="Ex.: Nubank"></div>
+                        <div class="campo"><label for="aj-pix-cidade">Cidade</label><input type="text" id="aj-pix-cidade" maxlength="40" placeholder="Ex.: Cachoeirinha"></div>
+                    </div>
+                    <p class="grupo-ajuda">O Pix não é confirmado sozinho: confira no app do banco e toque em <b>Pix recebido</b> no pedido.</p>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-bullhorn"></i> Textos dos avisos do site</h2>
+                    <p class="grupo-ajuda">São os avisos que a cliente vê no site (chuva, tele encerrada, retirada e pausa). Pode escrever do seu jeito e tocar em <b>Salvar</b>. As palavras entre chaves são trocadas sozinhas: <b>{nome}</b> seu nome (ex.: "a Usina") · <b>{tempo}</b> tempo de preparo.</p>
+                    <div id="aj-avisos-site"></div>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-brands fa-whatsapp"></i> Mensagens para a cliente</h2>
+                    <p class="grupo-ajuda">São os textos que abrem no WhatsApp da cliente quando você toca em <b>"Avisar a cliente"</b> num pedido. Pode escrever do seu jeito. As palavras entre chaves são trocadas sozinhas: <b>{nome}</b> nome da cliente · <b>{pedido}</b> número do pedido · <b>{total}</b> valor · <b>{pix}</b> chave Pix e valor · <b>{link_pix}</b> link do QR Code · <b>{data}</b> dia da encomenda · <b>{sinal}</b> valor do sinal · <b>{restante}</b> quanto falta · <b>{loja}</b> nome da loja.</p>
+                    <div id="aj-mensagens"></div>
+                </div>
+
+                <div class="bloco" id="bloco-periodo">
+                    <h2><i class="fa-solid fa-store"></i> Período só retirada (Natal, feriados)</h2>
+                    <p class="grupo-ajuda">Nesses dias o site <b>não oferece tele-entrega</b>, nem para hoje nem para encomendas nessas datas: só retirada. O aviso aparece no topo do site uns dias antes e entra sozinho no Post do dia.</p>
+                    <label class="interruptor"><input type="checkbox" id="aj-psr-ativo"><span class="trilha"></span><span><strong>Ligar o período só retirada</strong><small>Depois da data final, volta ao normal sozinho.</small></span></label>
+                    <div class="linha-2">
+                        <div class="campo"><label for="aj-psr-de">De</label><input type="date" id="aj-psr-de"></div>
+                        <div class="campo"><label for="aj-psr-ate">Até (último dia sem tele)</label><input type="date" id="aj-psr-ate"></div>
+                    </div>
+                    <div class="campo"><label for="aj-psr-motivo">Motivo <small>(aparece no aviso)</small></label><input type="text" id="aj-psr-motivo" maxlength="60" placeholder="Ex.: devido à demanda de Natal"></div>
+                    <div class="campo"><label for="aj-psr-avisar">Começar a avisar no site quantos dias antes?</label><input type="number" id="aj-psr-avisar" min="0" max="30" inputmode="numeric"></div>
+                    <p class="grupo-titulo">⏰ Horário de retirada nesses dias <small>(deixe vazio para usar o horário de sempre)</small></p>
+                    <div class="linha-2">
+                        <div class="campo"><label for="aj-psr-hini">Abre às</label><input type="time" id="aj-psr-hini"></div>
+                        <div class="campo"><label for="aj-psr-hfim">Fecha às</label><input type="time" id="aj-psr-hfim"></div>
+                    </div>
+                    <div class="campo"><label for="aj-psr-aviso">Aviso extra <small>(opcional, vai junto no topo do site)</small></label><textarea id="aj-psr-aviso" rows="2" maxlength="200" placeholder="Ex.: Venha no horário combinado: estamos com muitas encomendas e separamos tudo na hora certinha 💛"></textarea></div>
+                    <p class="grupo-ajuda" id="aj-psr-previa"></p>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-regular fa-calendar-check"></i> Encomendas e sinal</h2>
+                    <p class="grupo-ajuda">Vale para os produtos marcados como "Só sob encomenda". No site, a cliente escolhe o dia e o pedido chega para você como encomenda aguardando o sinal.</p>
+                    <p class="grupo-titulo">🎄 Natal</p>
+                    <div class="linha-2">
+                        <div class="campo"><label for="aj-natal-de">Natal: de</label><input type="date" id="aj-natal-de"></div>
+                        <div class="campo"><label for="aj-natal-ate">até</label><input type="date" id="aj-natal-ate"></div>
+                    </div>
+                    <div class="campo"><label for="aj-sinal-natal">Sinal do Natal (%)</label><input type="number" id="aj-sinal-natal" min="0" max="100" inputmode="numeric"></div>
+                    <label class="interruptor"><input type="checkbox" id="aj-natal-retirada"><span class="trilha"></span><span><strong>Natal só com retirada</strong><small>Esconde a opção de entrega quando o pedido tem produtos de Natal.</small></span></label>
+                    <p class="grupo-titulo">📦 Outras datas</p>
+                    <div class="linha-2">
+                        <div class="campo"><label for="aj-antecedencia">Antecedência (dias)</label><input type="number" id="aj-antecedencia" min="0" max="30" inputmode="numeric"></div>
+                        <div class="campo"><label for="aj-sinal-encomenda">Sinal (%)</label><input type="number" id="aj-sinal-encomenda" min="0" max="100" inputmode="numeric"></div>
+                    </div>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-gifts"></i> Vitrine de Natal</h2>
+                    <label class="interruptor"><input type="checkbox" id="aj-natal"><span class="trilha"></span><span><strong>Mostrar a vitrine de Natal no topo do site</strong><small>As fotos dos produtos da categoria "Natal por encomenda" passam devagar no topo. Depois das festas, é só desligar.</small></span></label>
+                    <div class="campo"><label for="aj-natal-titulo">Título da vitrine</label><input type="text" id="aj-natal-titulo" placeholder="Especiais de Natal"></div>
+                    <div class="campo"><label for="aj-natal-aviso">Aviso das encomendas</label><textarea id="aj-natal-aviso" rows="2"></textarea></div>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-image"></i> Fotos do topo e logo</h2>
+                    <p class="grupo-ajuda">As 3 fotos que aparecem no topo do site (ex.: fotos de Natal) e o logo. Toque em <b>Trocar</b> e escolha a foto: salva na hora, sem precisar do "Salvar ajustes". O logo também vale para o Post do dia.</p>
+                    <div class="site-imgs" id="aj-site-imgs"></div>
+                    <input type="file" accept="image/*" id="aj-site-arquivo" hidden>
+                </div>
+
+                <div class="bloco">
+                    <h2><i class="fa-solid fa-pen"></i> Textos do site</h2>
+                    <div class="campo"><label for="aj-tag">Frase em destaque (acima do título)</label><input type="text" id="aj-tag" maxlength="40"></div>
+                    <div class="campo"><label for="aj-titulo">Título principal</label><input type="text" id="aj-titulo"></div>
+                    <div class="campo"><label for="aj-subtitulo">Frase abaixo do título</label><input type="text" id="aj-subtitulo"></div>
+                    <div class="campo"><label for="aj-sobre">Sobre a Usina dos Assados</label><textarea id="aj-sobre" rows="4"></textarea></div>
+                    <div class="campo"><label for="aj-ifood">Link da loja no iFood <small>(deixe vazio para esconder)</small></label><input type="url" id="aj-ifood" placeholder="https://www.ifood.com.br/..."></div>
+                </div>
+
+                <button class="btn btn-ouro btn-grande salvar-fixo" id="aj-salvar"><i class="fa-solid fa-floppy-disk"></i> Salvar ajustes</button>
+
+                <div class="bloco bloco-ajuda" id="aj-banco" hidden>
+                    <h2><i class="fa-solid fa-database"></i> Cardápio inicial</h2>
+                    <p>Envia de novo o cardápio que veio pronto (produtos, categorias, cupom e ajustes). Produtos com o mesmo número são <b>substituídos</b> — preços e textos que você já mudou nesses produtos voltam ao original. Produtos novos que você cadastrou continuam.</p>
+                    <button class="btn btn-claro" data-carregar-cardapio><i class="fa-solid fa-cloud-arrow-up"></i> Carregar cardápio inicial de novo</button>
+                </div>
+
+                <div class="bloco bloco-ajuda">
+                    <h2><i class="fa-solid fa-circle-question"></i> Precisa de ajuda?</h2>
+                    <p>Qualquer dúvida para usar o painel, chame o suporte da TF Solutions.</p>
+                    <a class="btn btn-whats" id="aj-suporte" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Falar com o suporte</a>
+                    <button class="btn btn-claro" id="aj-resetar" hidden><i class="fa-solid fa-rotate-left"></i> Voltar aos dados de demonstração</button>
+                </div>
+            </section>
+
+            <!-- MAIS (celular) -->
+            <section class="pagina" id="pg-mais">
+                <h1 class="titulo-pagina">Mais opções</h1>
+                <div class="atalhos">
+                    <button class="atalho" data-ir="post"><i class="fa-solid fa-camera-retro"></i><span>Post do dia</span></button>
+                    <button class="atalho" data-ir="categorias"><i class="fa-solid fa-layer-group"></i><span>Categorias e ordem do site</span></button>
+                    <button class="atalho" data-ir="relatorio"><i class="fa-solid fa-chart-column"></i><span>Relatório do mês</span></button>
+                    <button class="atalho" data-ir="ajustes"><i class="fa-solid fa-gear"></i><span>Ajustes da loja</span></button>
+                    <a class="atalho" href="index.html" target="_blank"><i class="fa-solid fa-store"></i><span>Ver o site</span></a>
+                    <button class="atalho" id="mais-sair"><i class="fa-solid fa-right-from-bracket"></i><span>Sair</span></button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ═══ JANELAS ═══ -->
+    <div class="janela-fundo" id="janela-fundo"></div>
+
+    <!-- Produto -->
+    <div class="janela" id="jn-produto" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2 id="jp-titulo">Produto</h2>
+        <div class="foto-produto">
+            <div class="previa-moldura" id="jp-previa-moldura">
+                <img class="foto-fundo" id="jp-foto-previa-fundo" src="" alt="" aria-hidden="true">
+                <img class="foto-frente" id="jp-foto-previa" src="" alt="">
+            </div>
+            <div class="foto-acoes">
+                <label class="btn btn-claro"><i class="fa-solid fa-camera"></i> Trocar foto<input type="file" id="jp-foto" accept="image/*" hidden></label>
+                <div class="escolha-foto" role="radiogroup" aria-label="Como mostrar a foto no site">
+                    <label><input type="radio" name="jp-enquadre" value="inteira" id="jp-foto-inteira"> <span><strong>Foto inteira</strong><small>Aparece toda, sem cortar nada (o logo e o produto ficam inteiros).</small></span></label>
+                    <label><input type="radio" name="jp-enquadre" value="recortada" id="jp-foto-recortada"> <span><strong>Recortar para preencher</strong><small>A foto ocupa o quadro todo, cortando as bordas.</small></span></label>
+                </div>
+            </div>
+        </div>
+        <div class="campo"><label for="jp-nome">Nome *</label><input type="text" id="jp-nome"></div>
+        <div class="linha-2">
+            <div class="campo"><label for="jp-preco">Preço (R$) *</label><input type="number" id="jp-preco" min="0" step="0.5" inputmode="decimal"></div>
+            <div class="campo"><label for="jp-categoria">Categoria</label><select id="jp-categoria"></select></div>
+        </div>
+        <div class="campo"><label for="jp-descricao">Descrição</label><textarea id="jp-descricao" rows="2"></textarea></div>
+        <div class="campo">
+            <label for="jp-peso">⚖️ Peso ou volume aproximado <small>(opcional — deixe vazio para não mostrar)</small></label>
+            <div class="peso-linha">
+                <input type="text" id="jp-peso" inputmode="decimal" placeholder="Ex.: 500">
+                <select id="jp-peso-unidade" aria-label="Unidade">
+                    <option value="g">gramas (g)</option><option value="kg">quilos (kg)</option>
+                    <option value="ml">mililitros (ml)</option><option value="L">litros (L)</option>
+                </select>
+            </div>
+            <small class="dica-campo">No site aparece "aprox. 500 g". Com tamanhos, dá para pôr o peso de cada um lá embaixo.</small>
+        </div>
+        <div class="linha-2">
+            <div class="campo"><label for="jp-estoque">Quantos tem agora?</label><input type="number" id="jp-estoque" min="0" step="1" inputmode="numeric" placeholder="Vazio = não controlar"><small class="dica-campo" id="jp-estoque-dica" hidden>Soma dos sabores. Mude a quantidade de cada sabor lá embaixo.</small></div>
+            <div class="campo"><label for="jp-minimo">Avisar quando ficar com</label><input type="number" id="jp-minimo" min="0" step="1" inputmode="numeric"></div>
+        </div>
+        <details class="mais-opcoes">
+            <summary>Sabores, tamanhos e outras opções</summary>
+            <div class="grupo-linhas">
+                <p class="grupo-titulo">Tamanhos com preço diferente</p>
+                <p class="grupo-ajuda">Ex.: Média R$ 45 e Grande R$ 90. No site, a cliente escolhe e o preço muda sozinho. Se o produto tem um preço só, deixe vazio.</p>
+                <div class="campo"><label for="jp-tamanhos-titulo">Pergunta que aparece no site</label><input type="text" id="jp-tamanhos-titulo" placeholder="Escolha o tamanho"></div>
+                <div class="linhas-cabecalho cabecalho-tamanho"><span>Nome</span><span>Preço (R$)</span><span>Peso aprox.</span><span></span></div>
+                <div id="jp-tamanhos-linhas"></div>
+                <button type="button" class="btn btn-claro btn-pequeno btn-add-linha" data-add-linha="tamanho"><i class="fa-solid fa-plus"></i> Adicionar tamanho</button>
+            </div>
+            <div class="grupo-linhas">
+                <p class="grupo-titulo">Sabores, recheios ou caldas</p>
+                <p class="grupo-ajuda">Cada caixinha vira uma opção para a cliente marcar (ela escolhe uma). Use a chave ao lado para tirar do site os sabores que não tem hoje. Se o produto não tem escolha, deixe vazio.</p>
+                <p class="grupo-ajuda"><b>Quantos tem:</b> para controlar o estoque de cada sabor, coloque a quantidade de cada um. Quando um sabor chegar a 0, ele aparece como "Acabou" no site e a cliente não consegue pedir mais do que tem. Deixe tudo vazio para não controlar por sabor.</p>
+                <div class="campo"><label for="jp-sabores-titulo">Pergunta que aparece no site</label><input type="text" id="jp-sabores-titulo" placeholder="Escolha o sabor"></div>
+                <div class="linhas-cabecalho cabecalho-sabor"><span>Sabor</span><span>Quantos tem</span><span>Site</span><span></span></div>
+                <div id="jp-sabores-linhas"></div>
+                <button type="button" class="btn btn-claro btn-pequeno btn-add-linha" data-add-linha="sabor"><i class="fa-solid fa-plus"></i> Adicionar opção</button>
+            </div>
+            <div class="grupo-linhas">
+                <p class="grupo-titulo">Adicionais</p>
+                <p class="grupo-ajuda">Extras que a cliente pode marcar junto (ex.: morango, bombom). Ela marca até o máximo que você colocar. Preço vazio = incluso no valor do produto. Se o produto não tem adicionais, deixe vazio.</p>
+                <div class="linha-2">
+                    <div class="campo"><label for="jp-adic-titulo">Pergunta que aparece no site</label><input type="text" id="jp-adic-titulo" placeholder="Escolha até 2 adicionais"></div>
+                    <div class="campo"><label for="jp-adic-max">Máximo de escolhas</label><input type="number" id="jp-adic-max" min="1" step="1" inputmode="numeric" placeholder="2"></div>
+                </div>
+                <div class="linhas-cabecalho cabecalho-adicional"><span>Adicional</span><span>Preço (R$)</span><span></span></div>
+                <div id="jp-adicionais-linhas"></div>
+                <button type="button" class="btn btn-claro btn-pequeno btn-add-linha" data-add-linha="adicional"><i class="fa-solid fa-plus"></i> Adicionar opção</button>
+            </div>
+            <label class="interruptor"><input type="checkbox" id="jp-encomenda"><span class="trilha"></span><span><strong>Só sob encomenda</strong></span></label>
+            <div class="campo" id="jp-prazo-campo" hidden><label for="jp-prazo">Prazo (dias)</label><input type="number" id="jp-prazo" min="0" inputmode="numeric"></div>
+            <label class="interruptor"><input type="checkbox" id="jp-destaque"><span class="trilha"></span><span><strong>Mostrar em "Os mais pedidos"</strong></span></label>
+        </details>
+        <div class="restricoes restricoes-form">
+            <label class="caixinha"><input type="checkbox" id="jp-sem-gluten"><span>Sem glúten</span></label>
+            <label class="caixinha"><input type="checkbox" id="jp-sem-lactose"><span>Sem lactose</span></label>
+        </div>
+        <label class="interruptor"><input type="checkbox" id="jp-ativo"><span class="trilha"></span><span><strong>Aparece no site</strong></span></label>
+        <div class="janela-botoes">
+            <button class="btn btn-claro btn-perigo" id="jp-excluir"><i class="fa-solid fa-trash"></i> Apagar</button>
+            <button class="btn btn-claro" id="jp-duplicar" title="Criar um produto igual a este"><i class="fa-regular fa-copy"></i> Duplicar</button>
+            <button class="btn btn-ouro btn-grande" id="jp-salvar"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- Movimento de caixa -->
+    <div class="janela" id="jn-movimento" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2 id="jm-titulo">Anotar gasto</h2>
+        <div class="campo"><label for="jm-valor">Valor (R$)</label><input type="number" id="jm-valor" class="valor-grande" inputmode="decimal" min="0" step="0.01" placeholder="0,00"></div>
+        <p class="rotulo">Com o quê?</p>
+        <div class="botoes-escolha quebra" id="jm-categorias"></div>
+        <div class="campo"><label for="jm-descricao">Anotação <small>(opcional)</small></label><input type="text" id="jm-descricao" placeholder="Ex: farinha e ovos no atacado"></div>
+        <div class="linha-2">
+            <div class="campo"><label for="jm-data">Dia</label><input type="date" id="jm-data"></div>
+            <div class="campo"><label for="jm-pagamento">Pago com</label><select id="jm-pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></div>
+        </div>
+        <div class="janela-botoes">
+            <button class="btn btn-ouro btn-grande" id="jm-salvar"><i class="fa-solid fa-check"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- Fotos separadas (uma por produto) para o Status -->
+    <div class="janela janela-larga" id="jn-post-separadas" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2><i class="fa-solid fa-images"></i> Fotos separadas para o Status</h2>
+        <p class="grupo-ajuda">Toque numa foto para tirar ou pôr de volta. Depois toque em <b>Enviar para o Status</b> e escolha <b>Meu status</b> no WhatsApp: cada produto vira um status.</p>
+        <div class="botoes-duplos ps-marcar">
+            <button class="btn btn-claro" id="ps-todas"><i class="fa-solid fa-check-double"></i> Marcar todas</button>
+            <button class="btn btn-claro" id="ps-nenhuma"><i class="fa-regular fa-square"></i> Desmarcar todas</button>
+        </div>
+        <div class="ps-grade" id="ps-grade"></div>
+        <p class="post-aviso" id="ps-lotes" hidden></p>
+        <button class="btn btn-whats btn-grande ps-enviar" id="ps-enviar"><i class="fa-brands fa-whatsapp"></i> Enviar para o Status</button>
+        <button class="btn btn-claro ps-salvar" id="ps-salvar"><i class="fa-solid fa-download"></i> Salvar as fotos no celular</button>
+    </div>
+
+    <!-- Ordem dos produtos no Post do dia -->
+    <div class="janela" id="jn-post-ordem" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2><i class="fa-solid fa-sort"></i> Ordem no post</h2>
+        <p class="grupo-ajuda">Toque nas setas para subir ou descer. A lista mostra como fica cada linha da imagem. Fica salvo para os próximos posts.</p>
+        <div class="botoes-duplos">
+            <button class="btn btn-claro" id="po-misturar"><i class="fa-solid fa-shuffle"></i> Misturar sozinho</button>
+            <button class="btn btn-claro" id="po-automatica"><i class="fa-solid fa-rotate-left"></i> Ordem das categorias</button>
+        </div>
+        <div id="po-lista"></div>
+        <button class="btn btn-ouro btn-grande" data-fechar style="width:100%;margin-top:.8rem"><i class="fa-solid fa-check"></i> Pronto</button>
+    </div>
+
+    <!-- Ajustar a foto do Post do dia -->
+    <!-- Peso e preço de hoje (Post do dia) -->
+    <div class="janela janela-pequena" id="jn-post-peso" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2><i class="fa-solid fa-weight-scale"></i> Peso e preço de hoje</h2>
+        <p class="pf-nome" id="pp-titulo"></p>
+        <label class="interruptor">
+            <input type="checkbox" id="pp-mostrar">
+            <span class="trilha"></span>
+            <span><strong>Mostrar o peso no post</strong><small>Aparece "aprox." junto do preço, para a cliente entender a diferença de valor.</small></span>
+        </label>
+        <div class="pp-unidade-linha"><span>Unidade</span><select id="pp-unidade" aria-label="Unidade do peso"></select></div>
+        <div id="pp-linhas"></div>
+        <p class="grupo-ajuda">O catálogo também passa a mostrar esse peso e esse preço.</p>
+        <div class="janela-botoes">
+            <button class="btn btn-claro" data-fechar>Voltar</button>
+            <button class="btn btn-verde btn-grande" id="pp-salvar"><i class="fa-solid fa-check"></i> Salvar</button>
+        </div>
+    </div>
+
+    <div class="janela" id="jn-post-foto" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2><i class="fa-solid fa-crop-simple"></i> Foto no post</h2>
+        <p class="pf-nome" id="pf-titulo"></p>
+        <p class="pf-dica">👆 Arraste a foto para escolher a parte que aparece. Use o <b>+</b> e o <b>−</b> (ou dois dedos) para aproximar.</p>
+        <div class="pf-area"><canvas id="pf-canvas" aria-label="Prévia do produto no post"></canvas></div>
+        <div class="pf-zoom">
+            <button class="btn btn-claro" id="pf-menos" aria-label="Afastar">−</button>
+            <input type="range" id="pf-zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom">
+            <button class="btn btn-claro" id="pf-mais" aria-label="Aproximar">+</button>
+        </div>
+        <p class="pf-info" id="pf-info-foto"></p>
+        <div class="pf-botoes">
+            <button class="btn btn-claro" id="pf-trocar"><i class="fa-solid fa-image"></i> Trocar foto só no post</button>
+            <button class="btn btn-claro" id="pf-voltar-foto" hidden><i class="fa-solid fa-rotate-left"></i> Voltar à foto do site</button>
+            <button class="btn btn-claro" id="pf-centralizar"><i class="fa-solid fa-arrows-to-dot"></i> Centralizar</button>
+        </div>
+        <input type="file" id="pf-arquivo" accept="image/*" hidden>
+        <button class="btn btn-ouro btn-grande" id="pf-salvar"><i class="fa-solid fa-check"></i> Salvar foto do post</button>
+    </div>
+
+    <!-- Escolher opção no balcão -->
+    <div class="janela" id="jn-opcao" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2 id="jo-titulo"></h2>
+        <div id="jo-conteudo"></div>
+    </div>
+
+    <!-- Categoria -->
+    <div class="janela" id="jn-categoria" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2 id="jcat-titulo">Categoria</h2>
+        <div class="campo"><label for="jcat-nome">Nome da categoria *</label><input type="text" id="jcat-nome" maxlength="40" placeholder="Ex.: Cafés do dia"></div>
+        <p class="rotulo">Desenho que aparece ao lado do nome</p>
+        <div class="icones-cat" id="jcat-icones"></div>
+        <div class="campo cat-mover" id="jcat-mover" hidden>
+            <label for="jcat-destino">Esta categoria tem produtos. Para onde eles vão?</label>
+            <select id="jcat-destino"></select>
+        </div>
+        <div class="janela-botoes">
+            <button class="btn btn-claro btn-perigo" id="jcat-excluir"><i class="fa-solid fa-trash"></i> Excluir</button>
+            <button class="btn btn-ouro btn-grande" id="jcat-salvar"><i class="fa-solid fa-check"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- Ordem dos produtos de uma categoria -->
+    <div class="janela" id="jn-ordem-produtos" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2 id="jop-titulo">Ordem dos produtos</h2>
+        <p class="grupo-ajuda">O primeiro da lista aparece primeiro no site. Toque nas setas para subir ou descer. Muda na hora.</p>
+        <div id="jop-lista"></div>
+        <button class="btn btn-ouro btn-grande" data-fechar style="width:100%;margin-top:.8rem"><i class="fa-solid fa-check"></i> Pronto</button>
+    </div>
+
+    <!-- Cupom -->
+    <div class="janela" id="jn-cupom" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2>Cupom de desconto</h2>
+        <div class="campo"><label for="jc-codigo">Palavra do cupom</label><input type="text" id="jc-codigo" placeholder="Ex: NATAL10" style="text-transform:uppercase"></div>
+        <div class="linha-2">
+            <div class="campo"><label for="jc-tipo">Tipo</label><select id="jc-tipo"><option value="percentual">% de desconto</option><option value="fixo">R$ de desconto</option></select></div>
+            <div class="campo"><label for="jc-valor">Quanto</label><input type="number" id="jc-valor" min="0" inputmode="decimal"></div>
+        </div>
+        <div class="linha-2">
+            <div class="campo"><label for="jc-minimo">Pedido mínimo (R$)</label><input type="number" id="jc-minimo" min="0" inputmode="decimal"></div>
+            <div class="campo"><label for="jc-validade">Vale até <small>(opcional)</small></label><input type="date" id="jc-validade"></div>
+        </div>
+        <div class="janela-botoes">
+            <button class="btn btn-claro btn-perigo" id="jc-excluir"><i class="fa-solid fa-trash"></i> Apagar</button>
+            <button class="btn btn-ouro btn-grande" id="jc-salvar"><i class="fa-solid fa-check"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- Confirmação -->
+    <!-- Combinar outro horário de retirada -->
+    <div class="janela janela-pequena" id="jn-remarcar" role="dialog" aria-modal="true">
+        <button class="janela-fechar" data-fechar aria-label="Fechar">&times;</button>
+        <h2><i class="fa-solid fa-clock-rotate-left"></i> Combinar outro horário</h2>
+        <p class="grupo-ajuda" id="rm-antes"></p>
+        <div class="linha-2">
+            <div class="campo"><label for="rm-dia">Dia</label><input type="date" id="rm-dia"></div>
+            <div class="campo"><label for="rm-hora">Novo horário</label><select id="rm-hora"></select></div>
+        </div>
+        <p class="grupo-ajuda">O pedido fica com o horário novo e o WhatsApp da cliente abre com a mensagem pronta (você pode mudar o texto em Ajustes › Mensagens).</p>
+        <div class="janela-botoes">
+            <button class="btn btn-claro" data-fechar>Voltar</button>
+            <button class="btn btn-verde btn-grande" id="rm-ok"><i class="fa-brands fa-whatsapp"></i> Salvar e avisar</button>
+        </div>
+    </div>
+
+    <div class="janela janela-pequena" id="jn-confirmar" role="alertdialog" aria-modal="true">
+        <h2 id="jx-titulo">Tem certeza?</h2>
+        <p id="jx-texto"></p>
+        <div class="janela-botoes">
+            <button class="btn btn-claro" id="jx-nao">Não</button>
+            <button class="btn btn-vermelho btn-grande" id="jx-sim">Sim</button>
+        </div>
+    </div>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+    <!-- Faixa para ativar o som (o navegador só deixa tocar depois de um toque) -->
+    <button class="faixa-som" id="faixa-som" hidden><i class="fa-solid fa-volume-high"></i> Toque aqui para ligar o <b>som de pedidos novos</b></button>
+
+    <!-- Alerta de pedido novo: tela cheia + som alto repetindo até tocar em um botão -->
+    <div class="alerta-pedido" id="alerta-pedido" hidden role="alertdialog" aria-labelledby="alerta-titulo">
+        <div class="alerta-caixa">
+            <div class="alerta-sino"><i class="fa-solid fa-bell"></i></div>
+            <h2 id="alerta-titulo">Chegou pedido novo!</h2>
+            <div id="alerta-lista"></div>
+            <button class="btn btn-verde btn-grande" id="alerta-ver"><i class="fa-solid fa-list-check"></i> Ver os pedidos</button>
+            <button class="btn btn-claro" id="alerta-silenciar"><i class="fa-solid fa-volume-xmark"></i> Só parar o som</button>
+        </div>
+    </div>
+    <div id="area-impressao" class="area-impressao"></div>
+    <script src="dados.js?v=20261219f"></script>
+    <script src="admin.js?v=20261219f"></script>
+    <script src="post-do-dia.js?v=20261219f"></script>
+    <script src="planos.js?v=20261221"></script>
+</body>
+
+</html>
